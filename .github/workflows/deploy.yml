@@ -43,8 +43,12 @@ jobs:
           for name in SSH_HOST SSH_PORT SSH_USER SSH_KEY SSH_KNOWN_HOSTS; do
             [ -n "${!name}" ] || { echo "::error::The $name secret is missing."; exit 1; }
           done
+          # Pasted values often end with a line break.
+          for name in SSH_HOST SSH_PORT SSH_USER; do
+            declare "$name=$(tr -d '[:space:]' <<< "${!name}")"
+          done
           umask 077
           mkdir -p ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
-          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          tr -d '\r' <<< "$SSH_KEY" > ~/.ssh/deploy_key
+          tr -d '\r' <<< "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 "$SSH_USER@$SSH_HOST" deploy
