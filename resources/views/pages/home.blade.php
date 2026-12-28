@@ -19,7 +19,7 @@
                             Hello, I'm Humphrey Yeboah
                         </h1>
                         <h2 class="px-8 text-center">
-                            I'm a full stack web and mobile app developer, a robotics enthusiast and a livelong learner.
+                            I'm a full stack web and mobile app developer, a robotics enthusiast and a lifelong learner.
                             Let me help put your business online.
                         </h2>
                         <a href="#contact" class="text-white btn btn-primary">Let's talk</a>
