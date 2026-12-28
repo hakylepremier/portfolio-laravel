@@ -99,4 +99,17 @@ class PublicPagesTest extends TestCase
     {
         $this->get('/mail')->assertNotFound();
     }
+
+    public function test_home_screen_icons_exist(): void
+    {
+        $this->get('/')->assertSee('site.webmanifest');
+
+        $manifest = json_decode(file_get_contents(public_path('site.webmanifest')), true, flags: JSON_THROW_ON_ERROR);
+
+        $this->assertNotEmpty($manifest['icons']);
+
+        foreach ($manifest['icons'] as $icon) {
+            $this->assertFileExists(public_path($icon['src']));
+        }
+    }
 }

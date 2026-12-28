@@ -55,6 +55,10 @@
       "assets/bgrnd-nuSc6UGC.jpg"
     ]
   },
+  "resources/images/LOGO.png": {
+    "file": "assets/LOGO-7M_P59xR.png",
+    "src": "resources/images/LOGO.png"
+  },
   "resources/images/LOGO.svg": {
     "file": "assets/LOGO-8IHMpkk-.svg",
     "src": "resources/images/LOGO.svg"
@@ -62,6 +66,10 @@
   "resources/images/bgrnd.jpg": {
     "file": "assets/bgrnd-nuSc6UGC.jpg",
     "src": "resources/images/bgrnd.jpg"
+  },
+  "resources/images/bubble-mockup.png": {
+    "file": "assets/bubble-mockup-B7p-5EdD.png",
+    "src": "resources/images/bubble-mockup.png"
   },
   "resources/images/favicon/apple-touch-icon.png": {
     "file": "assets/apple-touch-icon-lrnb6ZTZ.png",
@@ -79,9 +87,17 @@
     "file": "assets/fm-logo-DeiP5UT7.jpeg",
     "src": "resources/images/fm-logo.jpeg"
   },
+  "resources/images/news.jpeg": {
+    "file": "assets/news-BlWzBdTg.jpeg",
+    "src": "resources/images/news.jpeg"
+  },
   "resources/images/no-project-image.webp": {
     "file": "assets/no-project-image-8QrLTbLA.webp",
     "src": "resources/images/no-project-image.webp"
+  },
+  "resources/images/room.jpeg": {
+    "file": "assets/room-BxYDauyp.jpeg",
+    "src": "resources/images/room.jpeg"
   },
   "resources/js/app.js": {
     "file": "assets/app-D_qTM6uB.js",
