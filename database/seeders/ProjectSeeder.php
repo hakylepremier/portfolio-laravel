@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\HomepageSection;
 use App\Models\Category;
 use App\Models\LinkType;
 use App\Models\Project;
@@ -44,6 +45,7 @@ class ProjectSeeder extends Seeder
                 'stage_id' => Stage::where('name', 'Released')->value('id'),
                 'category_id' => Category::where('slug', $data['category'])->value('id'),
                 'order' => 6,
+                'section' => HomepageSection::Side,
             ]);
 
             $project->types()->sync(Type::where('slug', 'frontend')->pluck('id'));

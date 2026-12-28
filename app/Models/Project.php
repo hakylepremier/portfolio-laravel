@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Enums\HomepageSection;
+use App\Enums\Theme;
 use App\Observers\ProjectObserver;
 use Database\Factories\ProjectFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -14,8 +16,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 
-#[Fillable(['title', 'slug', 'photo', 'summary', 'description', 'stage_id', 'category_id', 'published', 'content', 'order'])]
+#[Fillable(['title', 'slug', 'photo', 'summary', 'description', 'stage_id', 'category_id', 'published', 'content', 'order', 'section', 'theme', 'button_text', 'cover', 'blocks'])]
 #[ObservedBy(ProjectObserver::class)]
 class Project extends Model
 {
@@ -24,6 +27,7 @@ class Project extends Model
 
     protected $attributes = [
         'published' => true,
+        'theme' => 'dark',
     ];
 
     /**
@@ -36,6 +40,10 @@ class Project extends Model
         return [
             'published' => 'boolean',
             'photo' => 'array',
+            'section' => HomepageSection::class,
+            'theme' => Theme::class,
+            'cover' => 'array',
+            'blocks' => 'array',
         ];
     }
 
@@ -52,7 +60,65 @@ class Project extends Model
     #[Scope]
     protected function published(Builder $query): void
     {
-        $query->where('published', true)->orderByDesc('order');
+        $query->where('published', true)->orderByDesc('order')->orderBy('id');
+    }
+
+    /**
+     * Whether there is something to read on the project's own page.
+     */
+    public function hasStory(): bool
+    {
+        return filled($this->blocks) || filled($this->content);
+    }
+
+    /**
+     * The case study split into parts. A text block with a heading starts a new part.
+     *
+     * @return Collection<int, array{heading: ?string, blocks: list<array{type: string, data: array<string, mixed>}>}>
+     */
+    public function parts(): Collection
+    {
+        $parts = [];
+
+        foreach ($this->blocks ?? [] as $block) {
+            if ($block['type'] === 'note') {
+                continue;
+            }
+
+            $heading = $block['data']['heading'] ?? null;
+
+            if ($parts === [] || filled($heading)) {
+                $parts[] = ['heading' => $heading, 'blocks' => []];
+            }
+
+            $parts[array_key_last($parts)]['blocks'][] = $block;
+        }
+
+        return collect($parts);
+    }
+
+    /**
+     * The small print at the end of the case study.
+     */
+    public function note(): ?string
+    {
+        return collect($this->blocks)->firstWhere('type', 'note')['data']['body'] ?? null;
+    }
+
+    /**
+     * The project after this one in the same part of the homepage, going back to the first after the last.
+     */
+    public function next(): ?self
+    {
+        if (! $this->section) {
+            return null;
+        }
+
+        $projects = self::query()->published()->where('section', $this->section)->get()->filter->hasStory()->values();
+        $position = $projects->search(fn (self $project): bool => $project->is($this));
+        $next = $projects->get($position === false ? 0 : ($position + 1) % $projects->count());
+
+        return $next?->is($this) ? null : $next;
     }
 
     /**

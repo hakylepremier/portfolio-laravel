@@ -22,6 +22,9 @@ class ProjectsTable
                     ->searchable(),
                 TextColumn::make('order')
                     ->sortable(),
+                TextColumn::make('section')
+                    ->label('Homepage')
+                    ->placeholder('No'),
                 TextColumn::make('category.title'),
                 IconColumn::make('published')
                     ->boolean(),
