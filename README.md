@@ -81,13 +81,11 @@ php artisan test
 
 The server doesn't run Node, so the compiled files in `public/build` are committed. After changing styles, scripts or views, run `npm run build` and commit the result.
 
-Once the changes are pushed, run this in the project folder on the server:
+Every push to `main` runs the tests in GitHub Actions. If they pass, it signs in to the server over SSH and runs `deploy.sh`, which installs the PHP packages, runs new migrations and refreshes the caches, with the site in maintenance mode while it works.
 
-```sh
-bash deploy.sh
-```
+To deploy by hand, run `bash deploy.sh` in the project folder on the server.
 
-It installs the PHP packages, runs new migrations and refreshes the caches, with the site in maintenance mode while it works.
+The workflow needs these repository secrets: `SSH_HOST`, `SSH_PORT`, `SSH_USER`, `SSH_KEY` and `SSH_KNOWN_HOSTS`. The app's own settings stay in `.env` on the server.
 
 ## Contact
 
