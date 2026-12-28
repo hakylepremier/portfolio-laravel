@@ -4,35 +4,32 @@ My personal website, where I share the projects I've worked on and where people 
 
 **Live site:** [humphreyyeboah.com](https://humphreyyeboah.com)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/home-dark.jpg">
-  <img src="docs/home-light.jpg" alt="The home page, with the heading Hello, I'm Humphrey Yeboah">
-</picture>
+![The home page: a table of messy claims on the left, and the same claims cleaned up on the right](docs/home.jpg)
 
 ## Features
 
 **Website**
 
-- Home page with an introduction, my skills and featured projects
+- Home page that opens on a table of messy data you can drag a line across to clean up
+- A full-width section for each main project, with its own drawing, some of them interactive
+- Case studies built from blocks: text, charts, timelines, steps, pictures and custom drawings
 - Projects page with live search
-- A page for each project, with its links, tech stack and a write-up in Markdown with highlighted code
 - Contact form that emails me
-- Light and dark mode, following the visitor's device
-- Layout that adapts to phones and desktops
+- Works on phones, with a keyboard, and with reduced motion turned on
 
 **Admin panel**
 
-- Create and edit projects, with photo uploads and a Markdown editor
+- Create and edit projects, with photo uploads, a Markdown editor and a case study builder
 - Keep projects as drafts, which only the admin can preview
 - Organise projects by category, type, stack and stage
-- Choose which projects and links appear on the home page through their order
+- Choose where a project goes on the home page, its background, its drawing and its order
 
 ## Built with
 
 - [Laravel 13](https://laravel.com)
 - [Filament 5](https://filamentphp.com) for the admin panel
 - [Livewire 4](https://livewire.laravel.com) for search and the contact form
-- [Tailwind CSS 4](https://tailwindcss.com), [daisyUI](https://daisyui.com) and [maryUI](https://mary-ui.com) for the design
+- [Tailwind CSS 4](https://tailwindcss.com) for the design, and [Alpine.js](https://alpinejs.dev) for the interactive drawings
 - [Laravel Permission](https://spatie.be/docs/laravel-permission) for roles
 
 ## Run it locally
@@ -64,9 +61,14 @@ It uses SQLite by default. To use MySQL, change the `DB_` settings in `.env` bef
 | Setting in `.env` | What it does |
 | --- | --- |
 | `CONTACT_EMAIL` | Where messages from the contact form are sent |
+| `PUBLIC_EMAIL` | The email address shown on the website |
 | `MAINTENANCE_MODE_ENABLED` | Shows an "under construction" page instead of the home page |
 
 Locally, emails are written to `storage/logs/laravel.log` instead of being sent.
+
+### Adding a drawing
+
+Add a Blade file to `resources/views/drawings`. It then appears in the admin panel under "Custom drawing". If it needs a script, add an Alpine component in `resources/js/drawings` and register it in `resources/js/app.js`.
 
 ## Tests
 

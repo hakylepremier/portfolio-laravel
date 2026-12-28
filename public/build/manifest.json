@@ -1,39 +1,15 @@
 {
-  "_figtree-400-normal-BD4aNku5.woff": {
-    "file": "assets/figtree-400-normal-BD4aNku5.woff",
-    "src": "_figtree-400-normal-BD4aNku5.woff"
+  "_fonts-BJuZgwCc.css": {
+    "file": "assets/fonts-BJuZgwCc.css",
+    "src": "_fonts-BJuZgwCc.css"
   },
-  "_figtree-400-normal-g7Dtegnw.woff2": {
-    "file": "assets/figtree-400-normal-g7Dtegnw.woff2",
-    "src": "_figtree-400-normal-g7Dtegnw.woff2"
+  "_inter-100-900-normal-BIGLAmUE.woff2": {
+    "file": "assets/inter-100-900-normal-BIGLAmUE.woff2",
+    "src": "_inter-100-900-normal-BIGLAmUE.woff2"
   },
-  "_figtree-500-normal-BWnGEVsr.woff2": {
-    "file": "assets/figtree-500-normal-BWnGEVsr.woff2",
-    "src": "_figtree-500-normal-BWnGEVsr.woff2"
-  },
-  "_figtree-500-normal-B_yy1phn.woff": {
-    "file": "assets/figtree-500-normal-B_yy1phn.woff",
-    "src": "_figtree-500-normal-B_yy1phn.woff"
-  },
-  "_figtree-600-normal-BM_oTo4n.woff": {
-    "file": "assets/figtree-600-normal-BM_oTo4n.woff",
-    "src": "_figtree-600-normal-BM_oTo4n.woff"
-  },
-  "_figtree-600-normal-Cv_xCTDl.woff2": {
-    "file": "assets/figtree-600-normal-Cv_xCTDl.woff2",
-    "src": "_figtree-600-normal-Cv_xCTDl.woff2"
-  },
-  "_fonts-BZiJtY4V.css": {
-    "file": "assets/fonts-BZiJtY4V.css",
-    "src": "_fonts-BZiJtY4V.css"
-  },
-  "node_modules/@fortawesome/fontawesome-free/webfonts/fa-brands-400.woff2": {
-    "file": "assets/fa-brands-400-Bs6tcqqs.woff2",
-    "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-brands-400.woff2"
-  },
-  "node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2": {
-    "file": "assets/fa-solid-900-IAB4Droh.woff2",
-    "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2"
+  "_jetbrains-mono-100-800-normal-xHmpkLLx.woff2": {
+    "file": "assets/jetbrains-mono-100-800-normal-xHmpkLLx.woff2",
+    "src": "_jetbrains-mono-100-800-normal-xHmpkLLx.woff2"
   },
   "node_modules/highlight.js/es/common.js": {
     "file": "assets/common-CbHjkViH.js",
@@ -42,18 +18,13 @@
     "isDynamicEntry": true
   },
   "resources/css/app.css": {
-    "file": "assets/app-CtmqR9T0.css",
+    "file": "assets/app-DqLj2O8X.css",
     "name": "app",
     "names": [
       "app.css"
     ],
     "src": "resources/css/app.css",
-    "isEntry": true,
-    "assets": [
-      "assets/fa-brands-400-Bs6tcqqs.woff2",
-      "assets/fa-solid-900-IAB4Droh.woff2",
-      "assets/bgrnd-nuSc6UGC.jpg"
-    ]
+    "isEntry": true
   },
   "resources/images/LOGO.png": {
     "file": "assets/LOGO-7M_P59xR.png",
@@ -87,6 +58,14 @@
     "file": "assets/fm-logo-DeiP5UT7.jpeg",
     "src": "resources/images/fm-logo.jpeg"
   },
+  "resources/images/logo/haky-logo-small-dark.svg": {
+    "file": "assets/haky-logo-small-dark-DvOgWNxA.svg",
+    "src": "resources/images/logo/haky-logo-small-dark.svg"
+  },
+  "resources/images/logo/haky-logo.svg": {
+    "file": "assets/haky-logo-Cr1QDa4n.svg",
+    "src": "resources/images/logo/haky-logo.svg"
+  },
   "resources/images/news.jpeg": {
     "file": "assets/news-BlWzBdTg.jpeg",
     "src": "resources/images/news.jpeg"
@@ -100,7 +79,7 @@
     "src": "resources/images/room.jpeg"
   },
   "resources/js/app.js": {
-    "file": "assets/app-D_qTM6uB.js",
+    "file": "assets/app-DqQ6Yboq.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
