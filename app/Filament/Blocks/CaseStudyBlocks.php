@@ -2,6 +2,7 @@
 
 namespace App\Filament\Blocks;
 
+use App\Enums\Theme;
 use Filament\Forms\Components\Builder\Block;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\MarkdownEditor;
@@ -10,6 +11,8 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\View;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 
@@ -26,17 +29,17 @@ class CaseStudyBlocks
      */
     public static function body(): array
     {
-        return [self::text(), ...self::visuals(), self::note()];
+        return [self::text(), ...self::visuals(homepage: false), self::note()];
     }
 
     /**
-     * The visuals only, for the homepage.
+     * The visuals only. Case studies are on a light background, and the homepage uses the project's own.
      *
      * @return array<Block>
      */
-    public static function visuals(): array
+    public static function visuals(bool $homepage = true): array
     {
-        return [self::drawing(), self::bars(), self::timeline(), self::steps(), self::picture()];
+        return [self::drawing($homepage), self::bars(), self::timeline(), self::steps(), self::picture()];
     }
 
     /**
@@ -82,7 +85,7 @@ class CaseStudyBlocks
             ]);
     }
 
-    private static function drawing(): Block
+    private static function drawing(bool $homepage): Block
     {
         return Block::make('drawing')
             ->label('Custom drawing')
@@ -91,9 +94,19 @@ class CaseStudyBlocks
                 Select::make('name')
                     ->options(fn (): array => self::drawings())
                     ->required()
-                    ->helperText('One-off visuals, coded in resources/views/drawings.'),
+                    ->live(),
+                View::make('filament.drawing-preview')
+                    ->visible(fn (Get $get): bool => array_key_exists($get('name') ?? '', self::drawings()))
+                    ->viewData(fn (Get $get): array => ['name' => $get('name'), 'theme' => self::theme($homepage, $get)]),
                 self::caption(),
             ]);
+    }
+
+    private static function theme(bool $homepage, Get $get): string
+    {
+        $theme = $homepage ? $get('../../../theme') : Theme::Light;
+
+        return $theme instanceof Theme ? $theme->value : ($theme ?? Theme::Dark->value);
     }
 
     private static function bars(): Block

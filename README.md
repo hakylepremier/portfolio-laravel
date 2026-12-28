@@ -20,7 +20,8 @@ My personal website, where I share the projects I've worked on and where people 
 **Admin panel**
 
 - Create and edit projects, with photo uploads, a Markdown editor and a case study builder
-- Keep projects as drafts, which only the admin can preview
+- Keep projects as drafts, and preview them on desktop and phone sizes before publishing
+- See every custom drawing in one place
 - Organise projects by category, type, stack and stage
 - Choose where a project goes on the home page, its background, its drawing and its order
 

@@ -24,10 +24,7 @@
             <h2 class="title-small mb-10">Web apps I've built on the side</h2>
             <div class="flex flex-col gap-[clamp(36px,4vw,56px)]">
                 @foreach ($side as $project)
-                    <div class="grid items-baseline gap-x-8 gap-y-2.5 wide:grid-cols-2">
-                        <h3 class="title-band"><a href="{{ route('projects.show', $project) }}" class="link-large">{{ $project->title }}</a></h3>
-                        <p class="text-(--soft)">{{ $project->summary }}</p>
-                    </div>
+                    <x-side-project :$project />
                 @endforeach
             </div>
             <a href="{{ route('projects.index') }}" class="button mt-14">See all projects</a>
