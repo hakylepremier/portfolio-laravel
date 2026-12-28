@@ -1,42 +1,16 @@
 <?php
 
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProjectController;
+use App\Mail\ContactMessage;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
+Route::get('/', HomeController::class)->name('home');
+Route::livewire('/projects', 'pages::projects.index')->name('projects.index');
+Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
+Route::view('/under-construction', 'construction');
 
-Route::get('/', function () {
-    if (config('app.under_construction')) {
-        return view('construction');
-    } else {
-        return view('home');
-    }
-})->name('home');
-
-// Email preview, for local development only.
 if (app()->environment('local')) {
-    Route::get('/mail', function () {
-        $validated = [
-            'name'    => 'Humphrey Yeboah',
-            'email'   => 'humphreyyeboah@gmail.com',
-            'message' => 'Hello Humphrey I would like to discuss us working together to build a website for my company',
-        ];
-        return new App\Mail\ContactMessage($validated);
-    });
+    // Preview of the email sent by the contact form.
+    Route::get('/mail', fn () => new ContactMessage('Ama', 'ama@example.com', 'I would like to discuss a website for my company.'));
 }
-
-Route::get('/under-construction', function () {
-    return view('construction');
-});
-
-Route::view('admin/profile', 'profile')
-    ->middleware(['auth'])
-    ->name('profile');

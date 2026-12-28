@@ -15,7 +15,7 @@ return new class extends Migration
             $table->ulid('id')->primary();
             $table->string('name');
             $table->text('description')->nullable();
-            $table->string('color')->default("yellow")->nullable();
+            $table->string('color')->default('yellow')->nullable();
             $table->integer('order')->default(1);
             $table->timestamps();
         });

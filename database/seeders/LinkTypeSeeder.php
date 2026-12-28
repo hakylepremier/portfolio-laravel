@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Support\Str;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\LinkType;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class LinkTypeSeeder extends Seeder
 {
@@ -13,17 +13,14 @@ class LinkTypeSeeder extends Seeder
      */
     public function run(): void
     {
-        $linkTypes = [
+        $titles = [
             'Github',
             'Live Site',
-            'Youtube'
+            'Youtube',
         ];
 
-        foreach ($linkTypes as $linkType) {
-            $myLinkType = \App\Models\LinkType::firstOrCreate([
-                'title' => $linkType,
-                'slug' => Str::slug($linkType),
-            ]);
+        foreach ($titles as $title) {
+            LinkType::firstOrCreate(['slug' => Str::slug($title)], ['title' => $title]);
         }
     }
 }

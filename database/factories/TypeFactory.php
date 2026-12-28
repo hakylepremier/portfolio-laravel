@@ -2,11 +2,12 @@
 
 namespace Database\Factories;
 
-use Illuminate\Support\Str;
+use App\Models\Type;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Type>
+ * @extends Factory<Type>
  */
 class TypeFactory extends Factory
 {
@@ -17,11 +18,12 @@ class TypeFactory extends Factory
      */
     public function definition(): array
     {
-        $title = $this->faker->sentence(3);
+        $title = fake()->unique()->words(3, true);
+
         return [
-            'title' => $title,
+            'title' => Str::title($title),
             'slug' => Str::slug($title),
-            'description' => fake()->boolean() ? fake()->realTextBetween() : null,
+            'description' => fake()->optional()->paragraph(),
         ];
     }
 }

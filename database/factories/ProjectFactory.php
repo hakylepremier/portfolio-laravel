@@ -3,13 +3,13 @@
 namespace Database\Factories;
 
 use App\Models\Category;
+use App\Models\Project;
 use App\Models\Stage;
-use App\Models\Type;
-use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Project>
+ * @extends Factory<Project>
  */
 class ProjectFactory extends Factory
 {
@@ -20,28 +20,17 @@ class ProjectFactory extends Factory
      */
     public function definition(): array
     {
-        $title = fake()->realTextBetween(20, 50);
-        $description = fake()->boolean();
-        $content = fake()->boolean();
-
-        if (Category::count() === 0) {
-            Category::factory(5)->create();
-        }
-
-        if (Stage::count() === 0) {
-            Stage::factory(5)->create();
-        }
+        $title = fake()->unique()->words(4, true);
 
         return [
-            'title' => $title,
+            'title' => Str::title($title),
             'slug' => Str::slug($title),
-            'summary' => fake()->realTextBetween(80, 150),
-            'description' => $description ? fake()->realTextBetween() : null,
-            'stage_id' =>
-            $this->faker->randomElement(Stage::all())['id'],
-            'category_id' => $this->faker->randomElement(Category::all())['id'],
+            'summary' => fake()->text(150),
+            'description' => fake()->optional()->paragraph(),
+            'stage_id' => Stage::factory(),
+            'category_id' => Category::factory(),
             'published' => fake()->boolean(),
-            'content' => $content ? fake()->realTextBetween(200, 300) : null,
+            'content' => fake()->optional()->paragraphs(3, true),
             'order' => fake()->numberBetween(1, 5),
         ];
     }

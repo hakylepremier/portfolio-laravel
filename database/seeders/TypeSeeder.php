@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Support\Str;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Type;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class TypeSeeder extends Seeder
 {
@@ -13,23 +13,20 @@ class TypeSeeder extends Seeder
      */
     public function run(): void
     {
-        $types = [
-            "FrontEnd",
-            "BackEnd",
-            "FullStack",
-            "Api",
-            "Mobile",
-            "Data Science",
-            "Cli Tool",
-            "Desktop",
-            "Cross platform",
+        $titles = [
+            'FrontEnd',
+            'BackEnd',
+            'FullStack',
+            'Api',
+            'Mobile',
+            'Data Science',
+            'Cli Tool',
+            'Desktop',
+            'Cross platform',
         ];
 
-        foreach ($types as $type) {
-            $mytype = \App\Models\Type::firstOrCreate([
-                'title' => $type,
-                'slug' => Str::slug($type),
-            ]);
+        foreach ($titles as $title) {
+            Type::firstOrCreate(['slug' => Str::slug($title)], ['title' => $title]);
         }
     }
 }

@@ -3,7 +3,6 @@
 namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
@@ -13,15 +12,14 @@ class ContactMessage extends Mailable
 {
     use Queueable, SerializesModels;
 
-    private $validated;
-
     /**
      * Create a new message instance.
      */
-    public function __construct($validated)
-    {
-        $this->validated = $validated;
-    }
+    public function __construct(
+        private string $senderName,
+        private string $senderEmail,
+        private string $body,
+    ) {}
 
     /**
      * Get the message envelope.
@@ -29,7 +27,7 @@ class ContactMessage extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Contact Message: ' . $this->validated['name'],
+            subject: "Contact Message: {$this->senderName}",
         );
     }
 
@@ -41,18 +39,8 @@ class ContactMessage extends Mailable
         return new Content(
             markdown: 'emails.contact',
             with: [
-                'info' => $this->validated,
-            ]
+                'info' => ['name' => $this->senderName, 'email' => $this->senderEmail, 'message' => $this->body],
+            ],
         );
-    }
-
-    /**
-     * Get the attachments for the message.
-     *
-     * @return array<int, \Illuminate\Mail\Mailables\Attachment>
-     */
-    public function attachments(): array
-    {
-        return [];
     }
 }

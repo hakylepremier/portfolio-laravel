@@ -2,13 +2,13 @@
 
 namespace Database\Factories;
 
+use App\Models\Link;
 use App\Models\LinkType;
 use App\Models\Project;
-use App\Models\Variety;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Link>
+ * @extends Factory<Link>
  */
 class LinkFactory extends Factory
 {
@@ -20,10 +20,10 @@ class LinkFactory extends Factory
     public function definition(): array
     {
         return [
-            'link_type_id' => $this->faker->randomElement(LinkType::all())['id'],
-            'project_id' => $this->faker->randomElement(Project::all())['id'],
-            'title' => $this->faker->realText(10),
-            'url' => $this->faker->url(),
+            'link_type_id' => LinkType::factory(),
+            'project_id' => Project::factory(),
+            'title' => fake()->optional()->word(),
+            'url' => fake()->url(),
         ];
     }
 }

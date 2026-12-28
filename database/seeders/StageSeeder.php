@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Stage;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class StageSeeder extends Seeder
@@ -16,14 +15,11 @@ class StageSeeder extends Seeder
         $stages = [
             'In development' => 'red',
             'Released' => 'green',
-            'Archived' => 'blue'
+            'Archived' => 'blue',
         ];
 
-        foreach ($stages as $stage => $color) {
-            $myStage = Stage::firstOrCreate([
-                'name' => $stage,
-                'color' => $color
-            ]);
+        foreach ($stages as $name => $color) {
+            Stage::firstOrCreate(['name' => $name], ['color' => $color]);
         }
     }
 }

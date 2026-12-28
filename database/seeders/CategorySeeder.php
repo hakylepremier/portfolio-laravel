@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Support\Str;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Category;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class CategorySeeder extends Seeder
 {
@@ -13,24 +13,21 @@ class CategorySeeder extends Seeder
      */
     public function run(): void
     {
-        $categories = [
-            "Productivity",
-            "Ecommerce",
-            "Finance",
-            "Education",
-            "Health and Fitness",
-            "Entertainment",
-            "Communication",
-            "Data Analysis",
-            "Social Media",
-            "Travel and Transportation",
+        $titles = [
+            'Productivity',
+            'Ecommerce',
+            'Finance',
+            'Education',
+            'Health and Fitness',
+            'Entertainment',
+            'Communication',
+            'Data Analysis',
+            'Social Media',
+            'Travel and Transportation',
         ];
 
-        foreach ($categories as $category) {
-            $myCategory = \App\Models\Category::firstOrCreate([
-                'title' => $category,
-                'slug' => Str::slug($category),
-            ]);
+        foreach ($titles as $title) {
+            Category::firstOrCreate(['slug' => Str::slug($title)], ['title' => $title]);
         }
     }
 }

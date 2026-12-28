@@ -2,11 +2,13 @@
 
 namespace Database\Factories;
 
-use Illuminate\Support\Str;
+use App\Models\Kind;
+use App\Models\Stack;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Stack>
+ * @extends Factory<Stack>
  */
 class StackFactory extends Factory
 {
@@ -17,12 +19,13 @@ class StackFactory extends Factory
      */
     public function definition(): array
     {
-        $title = $this->faker->sentence(3);
+        $title = fake()->unique()->words(3, true);
+
         return [
-            'title' => $title,
+            'title' => Str::title($title),
             'slug' => Str::slug($title),
-            'kind_id' => \App\Models\Kind::factory(),
-            'description' => fake()->boolean() ? fake()->realTextBetween() : null,
+            'kind_id' => Kind::factory(),
+            'description' => fake()->optional()->paragraph(),
         ];
     }
 }

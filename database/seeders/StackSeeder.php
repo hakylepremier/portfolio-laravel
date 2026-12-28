@@ -2,9 +2,10 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Support\Str;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Kind;
+use App\Models\Stack;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class StackSeeder extends Seeder
 {
@@ -13,41 +14,23 @@ class StackSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(KindSeeder::class);
+
         $stacks = [
-            "Laravel" => "Fullstack",
-            "Next.js" => "Fullstack",
-            "React" => "Frontend",
-            "Material UI" => "Frontend",
-            "Tailwind Css" => "Frontend",
-            "Sass" => "Frontend",
-            "Pug" => "Frontend",
-            "MongoDB" => "Database",
-            "PostgresSql" =>
-            "Database",
-            "MySql" => "Database",
-            "Express" => "Backend",
-            "Firebase" => "Backend",
-            "Supabase" => "Backend",
-            "React Native(Expo)" => "Mobile",
-            "React Native(Cli)" => "Mobile",
-            "Tamagui" => "Frontend",
-            "Expo Router" => "Mobile",
-            "React Native Navigation" => "Mobile",
-            "HTML & CSS" => "FrontEnd",
-            "Vanilla JavaScript" => "FrontEnd",
-            "Typescript" => "Language",
+            'fullstack' => ['Laravel', 'Next.js'],
+            'frontend' => ['React', 'Material UI', 'Tailwind Css', 'Sass', 'Pug', 'Tamagui', 'HTML & CSS', 'Vanilla JavaScript'],
+            'backend' => ['Express', 'Firebase', 'Supabase'],
+            'database' => ['MongoDB', 'PostgresSql', 'MySql'],
+            'mobile' => ['React Native(Expo)', 'React Native(Cli)', 'Expo Router', 'React Native Navigation'],
+            'language' => ['Typescript'],
         ];
 
-        foreach ($stacks as $stack => $kind) {
-            $myStack = \App\Models\Stack::firstOrCreate([
-                'title' => $stack,
-                'slug' => Str::slug($stack),
-                'kind_id' => \App\Models\Kind::firstOrCreate([
-                    'title' => $kind,
-                    'slug' =>
-                    Str::slug($kind),
-                ])['id']
-            ]);
+        foreach ($stacks as $kind => $titles) {
+            $kindId = Kind::where('slug', $kind)->value('id');
+
+            foreach ($titles as $title) {
+                Stack::firstOrCreate(['slug' => Str::slug($title)], ['title' => $title, 'kind_id' => $kindId]);
+            }
         }
     }
 }

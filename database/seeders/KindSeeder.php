@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Support\Str;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Kind;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class KindSeeder extends Seeder
 {
@@ -13,21 +13,18 @@ class KindSeeder extends Seeder
      */
     public function run(): void
     {
-        $kinds = [
-            "FullStack",
-            "FrontEnd",
-            "BackEnd",
-            "Mobile",
-            "Database",
-            "Desktop",
-            "Language"
+        $titles = [
+            'FullStack',
+            'FrontEnd',
+            'BackEnd',
+            'Mobile',
+            'Database',
+            'Desktop',
+            'Language',
         ];
 
-        foreach ($kinds as $kind) {
-            $myKind = \App\Models\Kind::firstOrCreate([
-                'title' => $kind,
-                'slug' => Str::slug($kind),
-            ]);
+        foreach ($titles as $title) {
+            Kind::firstOrCreate(['slug' => Str::slug($title)], ['title' => $title]);
         }
     }
 }

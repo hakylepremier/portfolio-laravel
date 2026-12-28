@@ -155,16 +155,16 @@
       </li>
       <li class="socials--list">
         <a href="https://facebook.com/humphrey.yeboah.5" rel="noopener" target="_blank" class="socials--link"><i
-            class="fa-brands fa-facebook"></i>Humphrey Yeboah</i></a>
+            class="fa-brands fa-facebook"></i>Humphrey Yeboah</a>
 
       </li>
       <li class="socials--list">
-        <a href="mailto: me@humphreyyeboah.com" rel="noopener" class="socials--link"><i
+        <a href="mailto:me@humphreyyeboah.com" rel="noopener" class="socials--link"><i
             class="fa-solid fa-envelope"></i>me@humphreyyeboah.com</a>
 
       </li>
       <li class="socials--list">
-        <a href="mailto: kwekuyeboah@outlook.com" rel="noopener" class="socials--link"><i
+        <a href="mailto:kwekuyeboah@outlook.com" rel="noopener" class="socials--link"><i
             class="fa-solid fa-envelope"></i>kwekuyeboah@outlook.com</a>
       </li>
     </ul>

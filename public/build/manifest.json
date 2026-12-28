@@ -1,80 +1,95 @@
 {
-  "node_modules/highlight.js/styles/default.min.css": {
-    "file": "assets/default-yxXznUk0.css",
-    "src": "node_modules/highlight.js/styles/default.min.css"
+  "_figtree-400-normal-BD4aNku5.woff": {
+    "file": "assets/figtree-400-normal-BD4aNku5.woff",
+    "src": "_figtree-400-normal-BD4aNku5.woff"
   },
-  "node_modules/highlight.js/styles/night-owl.min.css": {
-    "file": "assets/night-owl-h2ZOAOwB.css",
-    "src": "node_modules/highlight.js/styles/night-owl.min.css"
+  "_figtree-400-normal-g7Dtegnw.woff2": {
+    "file": "assets/figtree-400-normal-g7Dtegnw.woff2",
+    "src": "_figtree-400-normal-g7Dtegnw.woff2"
+  },
+  "_figtree-500-normal-BWnGEVsr.woff2": {
+    "file": "assets/figtree-500-normal-BWnGEVsr.woff2",
+    "src": "_figtree-500-normal-BWnGEVsr.woff2"
+  },
+  "_figtree-500-normal-B_yy1phn.woff": {
+    "file": "assets/figtree-500-normal-B_yy1phn.woff",
+    "src": "_figtree-500-normal-B_yy1phn.woff"
+  },
+  "_figtree-600-normal-BM_oTo4n.woff": {
+    "file": "assets/figtree-600-normal-BM_oTo4n.woff",
+    "src": "_figtree-600-normal-BM_oTo4n.woff"
+  },
+  "_figtree-600-normal-Cv_xCTDl.woff2": {
+    "file": "assets/figtree-600-normal-Cv_xCTDl.woff2",
+    "src": "_figtree-600-normal-Cv_xCTDl.woff2"
+  },
+  "_fonts-BZiJtY4V.css": {
+    "file": "assets/fonts-BZiJtY4V.css",
+    "src": "_fonts-BZiJtY4V.css"
+  },
+  "node_modules/@fortawesome/fontawesome-free/webfonts/fa-brands-400.woff2": {
+    "file": "assets/fa-brands-400-Bs6tcqqs.woff2",
+    "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-brands-400.woff2"
+  },
+  "node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2": {
+    "file": "assets/fa-solid-900-IAB4Droh.woff2",
+    "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2"
+  },
+  "node_modules/highlight.js/es/common.js": {
+    "file": "assets/common-CbHjkViH.js",
+    "name": "common",
+    "src": "node_modules/highlight.js/es/common.js",
+    "isDynamicEntry": true
   },
   "resources/css/app.css": {
-    "file": "assets/app-uUgXj3Db.css",
+    "file": "assets/app-CtmqR9T0.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
     "isEntry": true,
-    "src": "resources/css/app.css"
-  },
-  "resources/images/LOGO.png": {
-    "file": "assets/LOGO-OzPz-fcU.png",
-    "src": "resources/images/LOGO.png"
+    "assets": [
+      "assets/fa-brands-400-Bs6tcqqs.woff2",
+      "assets/fa-solid-900-IAB4Droh.woff2",
+      "assets/bgrnd-nuSc6UGC.jpg"
+    ]
   },
   "resources/images/LOGO.svg": {
-    "file": "assets/LOGO-PCBzKZJP.svg",
+    "file": "assets/LOGO-8IHMpkk-.svg",
     "src": "resources/images/LOGO.svg"
   },
   "resources/images/bgrnd.jpg": {
-    "file": "assets/bgrnd-J7knOlBg.jpg",
+    "file": "assets/bgrnd-nuSc6UGC.jpg",
     "src": "resources/images/bgrnd.jpg"
   },
-  "resources/images/bubble-mockup.png": {
-    "file": "assets/bubble-mockup-e6fuRHQw.png",
-    "src": "resources/images/bubble-mockup.png"
-  },
-  "resources/images/favicon/android-chrome-192x192.png": {
-    "file": "assets/android-chrome-192x192-MYgzRFui.png",
-    "src": "resources/images/favicon/android-chrome-192x192.png"
-  },
-  "resources/images/favicon/android-chrome-512x512.png": {
-    "file": "assets/android-chrome-512x512-RfFeLrxj.png",
-    "src": "resources/images/favicon/android-chrome-512x512.png"
-  },
   "resources/images/favicon/apple-touch-icon.png": {
-    "file": "assets/apple-touch-icon-Ja52-mU2.png",
+    "file": "assets/apple-touch-icon-lrnb6ZTZ.png",
     "src": "resources/images/favicon/apple-touch-icon.png"
   },
   "resources/images/favicon/favicon-16x16.png": {
-    "file": "assets/favicon-16x16-qYI5mQHr.png",
+    "file": "assets/favicon-16x16-CpgjmZAe.png",
     "src": "resources/images/favicon/favicon-16x16.png"
   },
   "resources/images/favicon/favicon-32x32.png": {
-    "file": "assets/favicon-32x32--UFXNNfa.png",
+    "file": "assets/favicon-32x32-D5QVc019.png",
     "src": "resources/images/favicon/favicon-32x32.png"
   },
-  "resources/images/favicon/favicon.ico": {
-    "file": "assets/favicon-pZ9wjqDM.ico",
-    "src": "resources/images/favicon/favicon.ico"
-  },
-  "resources/images/favicon/site.webmanifest": {
-    "file": "assets/site-cBxXiAWk.webmanifest",
-    "src": "resources/images/favicon/site.webmanifest"
-  },
   "resources/images/fm-logo.jpeg": {
-    "file": "assets/fm-logo-3oj-VE-1.jpeg",
+    "file": "assets/fm-logo-DeiP5UT7.jpeg",
     "src": "resources/images/fm-logo.jpeg"
   },
-  "resources/images/news.jpeg": {
-    "file": "assets/news-ZVswXU4C.jpeg",
-    "src": "resources/images/news.jpeg"
-  },
   "resources/images/no-project-image.webp": {
-    "file": "assets/no-project-image-PEKy02yw.webp",
+    "file": "assets/no-project-image-8QrLTbLA.webp",
     "src": "resources/images/no-project-image.webp"
   },
-  "resources/images/room.jpeg": {
-    "file": "assets/room-cWA2rsqU.jpeg",
-    "src": "resources/images/room.jpeg"
-  },
   "resources/js/app.js": {
-    "file": "assets/app-IwMDKGuj.js",
+    "file": "assets/app-D_qTM6uB.js",
+    "name": "app",
+    "src": "resources/js/app.js",
     "isEntry": true,
-    "src": "resources/js/app.js"
+    "dynamicImports": [
+      "node_modules/highlight.js/es/common.js"
+    ]
   }
 }
