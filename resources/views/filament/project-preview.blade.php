@@ -1,20 +1,19 @@
-{{-- The saved project inside the admin panel. It loads again each time the tab is opened. --}}
+{{-- What is in the form, saved or not. It loads again each time the tab is opened. --}}
 <div x-data="{
         page: 'project',
         phone: false,
         src: '',
         scale: 1,
-        load() {
-            const url = new URL(this.$root.dataset[this.page], location.origin);
+        async load() {
+            const pages = await $wire.preparePreview();
+            const url = new URL(pages[this.page], location.origin);
             url.searchParams.set('preview', Date.now());
             this.src = url.href;
             this.fit();
         },
         fit() { this.scale = this.phone ? 1 : Math.min(1, this.$refs.frame.clientWidth / 1440); },
     }"
-    x-intersect:enter="load()" x-on:resize.window="fit()"
-    data-project="{{ route('projects.show', $record, absolute: false) }}"
-    data-homepage="{{ route('preview.homepage', $record, absolute: false) }}">
+    x-intersect:enter="load()" x-on:resize.window="fit()">
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 16px">
         <x-filament::tabs label="Page">
             <x-filament::tabs.item alpine-active="page === 'project'" x-on:click="page = 'project'; load()">Project page</x-filament::tabs.item>
@@ -24,7 +23,7 @@
             <x-filament::tabs.item alpine-active="! phone" x-on:click="phone = false; fit()">Desktop</x-filament::tabs.item>
             <x-filament::tabs.item alpine-active="phone" x-on:click="phone = true; fit()">Phone</x-filament::tabs.item>
         </x-filament::tabs>
-        <span style="font-size: 14px; opacity: .7">This is the last saved version.</span>
+        <span style="font-size: 14px; opacity: .7">This is what's in the form, saved or not. New photos show after saving.</span>
     </div>
 
     <div wire:ignore x-ref="frame" style="height: 75vh; overflow: hidden; border-radius: 12px; background: #e1e7ed">

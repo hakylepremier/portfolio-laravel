@@ -77,6 +77,39 @@ Add a Blade file to `resources/views/drawings`. It then appears in the admin pan
 php artisan test
 ```
 
+## Projects as JSON
+
+A project can be written as a JSON file. In the admin panel, **Fill from JSON** on a project puts the file into the form, and the Preview tab shows how it will look. Nothing is saved until you save the project. **Download as JSON** gives you the saved version to start from. To download several at once, select them in the projects list and choose **Download as JSON** from the bulk actions.
+
+```json
+{
+    "title": "A project",
+    "slug": "a-project",
+    "summary": "Shown on the homepage and the projects page.",
+    "description": "Opens the project's own page.",
+    "section": "main",
+    "theme": "dark",
+    "button_text": "Read more",
+    "stage": "Released",
+    "category": "Data Analysis",
+    "stacks": ["Python"],
+    "cover": [{ "type": "drawing", "name": "report-batch" }],
+    "blocks": [
+        { "type": "text", "heading": "A heading", "body": "Markdown, with tables." },
+        { "type": "bars", "items": [{ "label": "Before", "value": "9 hours", "percent": 100, "highlight": false }], "caption": "Optional" },
+        { "type": "timeline", "segments": [{ "label": "Basic", "dates": "1 Jan to 30 Jun", "size": 1, "highlight": true }], "markers": [{ "label": "Claim A", "date": "14 Mar", "position": 20 }] },
+        { "type": "steps", "items": [{ "label": "Upload it", "detail": "once", "highlight": false }] },
+        { "type": "note", "body": "Small print, always last." }
+    ]
+}
+```
+
+- Every field is optional. Fields that aren't in the file stay as they are in the form.
+- `published`, `order`, `types` and `content` work too. A new project starts as a draft unless the file has `"published": true`.
+- `section` is `main`, `side` or `null`, and `theme` is `dark`, `light` or `blue`.
+- `stage`, `category`, `types` and `stacks` use names that are already in the admin panel.
+- Photos and links are added by hand.
+
 ## Deploying
 
 The server doesn't run Node, so the compiled files in `public/build` are committed. After changing styles, scripts or views, run `npm run build` and commit the result.

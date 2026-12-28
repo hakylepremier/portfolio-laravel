@@ -7,7 +7,7 @@
                 <x-side-project :$project />
             </div>
         @else
-            <p class="band py-16">This project isn't on the homepage. Pick a homepage section and save to see it here.</p>
+            <p class="band py-16">This project isn't on the homepage. Pick a homepage section to see it here.</p>
         @endif
     </main>
 </x-layouts::app>

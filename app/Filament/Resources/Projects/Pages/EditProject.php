@@ -2,40 +2,24 @@
 
 namespace App\Filament\Resources\Projects\Pages;
 
+use App\Filament\Resources\Projects\Concerns\PreviewsProject;
+use App\Filament\Resources\Projects\ProjectJson;
 use App\Filament\Resources\Projects\ProjectResource;
 use App\Filament\Support\EditRecord;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
-use Filament\Schemas\Components\Tabs;
-use Filament\Schemas\Components\Tabs\Tab;
-use Filament\Schemas\Components\View;
-use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class EditProject extends EditRecord
 {
+    use PreviewsProject;
+
     protected static string $resource = ProjectResource::class;
 
-    public function content(Schema $schema): Schema
+    protected function formContent(): array
     {
-        return $schema->components([
-            Tabs::make()
-                ->contained(false)
-                ->tabs([
-                    Tab::make('Edit')
-                        ->icon(Heroicon::OutlinedPencilSquare)
-                        ->schema([
-                            $this->getFormContentComponent(),
-                            $this->getRelationManagersContentComponent(),
-                        ]),
-                    Tab::make('Preview')
-                        ->icon(Heroicon::OutlinedEye)
-                        ->schema([
-                            View::make('filament.project-preview')
-                                ->viewData(fn (): array => ['record' => $this->getRecord()]),
-                        ]),
-                ]),
-        ]);
+        return [$this->getFormContentComponent(), $this->getRelationManagersContentComponent()];
     }
 
     public function getSubheading(): string
@@ -58,6 +42,17 @@ class EditProject extends EditRecord
                 ->color('gray')
                 ->url(fn (): string => route('projects.show', $this->getRecord()))
                 ->openUrlInNewTab(),
+            $this->fillFromJsonAction(),
+            Action::make('downloadJson')
+                ->label('Download as JSON')
+                ->tooltip('The last saved version, without photos and links')
+                ->icon(Heroicon::OutlinedArrowDownTray)
+                ->color('gray')
+                ->action(fn (): StreamedResponse => response()->streamDownload(
+                    fn () => print (ProjectJson::write($this->getRecord())),
+                    "{$this->getRecord()->slug}.json",
+                    ['Content-Type' => 'application/json'],
+                )),
             DeleteAction::make(),
         ];
     }

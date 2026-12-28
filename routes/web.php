@@ -14,7 +14,8 @@ Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('pro
 // Shown inside the admin panel.
 Route::middleware(EnsureUserIsAdmin::class)->prefix('preview')->name('preview.')->group(function () {
     Route::get('/drawings/{drawing}', [PreviewController::class, 'drawing'])->name('drawing');
-    Route::get('/homepage/{project}', [PreviewController::class, 'homepage'])->name('homepage');
+    Route::get('/projects/{key}', [PreviewController::class, 'project'])->name('project');
+    Route::get('/homepage/{key}', [PreviewController::class, 'homepage'])->name('homepage');
 });
 
 if (app()->environment('local')) {

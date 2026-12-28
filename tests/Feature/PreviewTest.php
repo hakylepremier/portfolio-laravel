@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Filament\Blocks\CaseStudyBlocks;
 use App\Filament\Pages\Drawings;
+use App\Filament\Resources\Projects\Pages\CreateProject;
 use App\Filament\Resources\Projects\Pages\EditProject;
 use App\Models\Project;
 use App\Models\User;
@@ -32,8 +33,7 @@ class PreviewTest extends TestCase
 
     public function test_previews_are_hidden_from_everyone_except_the_admin(): void
     {
-        $project = Project::factory()->create(['published' => false, 'section' => 'main']);
-        $urls = ['/preview/drawings/model-bars', "/preview/homepage/{$project->slug}"];
+        $urls = ['/preview/drawings/model-bars', '/preview/projects/new', '/preview/homepage/new'];
 
         foreach ($urls as $url) {
             $this->get($url)->assertNotFound();
@@ -47,7 +47,12 @@ class PreviewTest extends TestCase
 
         $this->actAsAdmin();
         $this->get($urls[0].'?theme=blue')->assertOk()->assertSee('band-blue', false);
-        $this->get($urls[1])->assertOk()->assertSee($project->title);
+        Livewire::test(CreateProject::class)->fillForm(['title' => 'Unsaved'])->call('preparePreview');
+        $this->get($urls[1])->assertOk()->assertSee('Unsaved');
+
+        // Another admin doesn't see it.
+        $this->actingAs(User::factory()->create()->assignRole('Super Admin'));
+        $this->get($urls[1])->assertNotFound();
         $this->get('/preview/drawings/unknown')->assertNotFound();
     }
 
@@ -58,7 +63,8 @@ class PreviewTest extends TestCase
         foreach (['main' => 'band-dark', 'side' => 'band-light', '' => "isn't on the homepage"] as $section => $expected) {
             $project = Project::factory()->create(['section' => $section ?: null]);
 
-            $this->get("/preview/homepage/{$project->slug}")->assertOk()->assertSee($expected, false);
+            Livewire::test(EditProject::class, ['record' => $project->slug])->call('preparePreview');
+            $this->get("/preview/homepage/{$project->id}")->assertOk()->assertSee($expected, false);
         }
     }
 
@@ -88,7 +94,6 @@ class PreviewTest extends TestCase
 
         Livewire::test(EditProject::class, ['record' => $project->slug])
             ->assertActionHasUrl('openPage', route('projects.show', $project))
-            ->assertSee("data-homepage=\"/preview/homepage/{$project->slug}\"", false)
             ->assertSee('/preview/drawings/model-bars?theme=blue', false)
             ->assertSee('/preview/drawings/report-batch?theme=light', false);
     }
