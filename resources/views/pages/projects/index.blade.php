@@ -48,11 +48,12 @@ class extends Component
         <div class="band band-light py-[clamp(56px,7vw,104px)]">
             <div class="grid gap-x-[clamp(32px,5vw,80px)] gap-y-[clamp(48px,6vw,88px)] wide:grid-cols-2">
                 @forelse ($this->projects as $project)
-                    <article wire:key="{{ $project->id }}">
+                    <article class="card" wire:key="{{ $project->id }}">
                         @if ($project->photo)
-                            <a href="{{ route('projects.show', $project) }}" tabindex="-1" aria-hidden="true">
+                            <a href="{{ route('projects.show', $project) }}" tabindex="-1" aria-hidden="true"
+                                class="mb-6 block overflow-hidden rounded-[14px] border border-fill">
                                 <img src="{{ asset('storage/'.$project->photo[0]) }}" alt="" loading="lazy"
-                                    class="mb-6 aspect-8/5 w-full rounded-[14px] border border-fill object-cover object-top">
+                                    class="aspect-8/5 w-full object-cover object-top">
                             </a>
                         @endif
                         <h2 class="title-part"><a href="{{ route('projects.show', $project) }}" class="link-large">{{ $project->title }}</a></h2>

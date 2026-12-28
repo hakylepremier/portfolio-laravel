@@ -25,7 +25,7 @@
             @foreach ($months as $i => $month)
                 <button type="button" class="group flex h-full min-w-0 flex-1 items-end" @click="month = {{ $i }}"
                     aria-label="{{ $month['name'] }}, {{ $month['rate'] }}%" aria-pressed="{{ $i === 9 ? 'true' : 'false' }}" :aria-pressed="month === {{ $i }}">
-                    <span class="block w-full rounded-t-[3px] bg-bar group-hover:bg-bar-light group-aria-pressed:bg-blue" style="height: {{ $month['rate'] / 0.8 }}%"></span>
+                    <span class="block w-full rounded-t-[3px] bg-bar transition-colors group-hover:bg-bar-light group-aria-pressed:bg-blue" style="height: {{ $month['rate'] / 0.8 }}%"></span>
                 </button>
             @endforeach
         </div>
@@ -43,7 +43,7 @@
         <ol class="mt-1.5 flex flex-1 flex-col gap-3.5">
             @foreach (['Start with an export id', 'Stream the rows', 'Upload the file', null] as $i => $step)
                 <li class="group flex items-center gap-3.5 text-soft data-done:text-paper" :data-done="step > {{ $i }}">
-                    <span aria-hidden="true" class="size-3.5 flex-none rounded-[3px] bg-bar group-data-done:bg-green"></span>
+                    <span aria-hidden="true" class="size-3.5 flex-none rounded-[3px] bg-bar transition-colors group-data-done:bg-green"></span>
                     @if ($step)
                         {{ $step }}
                     @else

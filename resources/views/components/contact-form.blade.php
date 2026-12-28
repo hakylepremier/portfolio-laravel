@@ -49,7 +49,10 @@ new class extends Component
     @endforeach
 
     <div class="col-span-full flex flex-wrap items-center gap-x-6 gap-y-3">
-        <button type="submit" class="button-blue" wire:loading.attr="disabled">Send message</button>
+        <button type="submit" class="button-blue" wire:loading.attr="disabled">
+            <span wire:loading.remove>Send message</span>
+            <span wire:loading>Sending…</span>
+        </button>
         <p role="status">
             @if ($sent)
                 Thanks, your message has been sent.

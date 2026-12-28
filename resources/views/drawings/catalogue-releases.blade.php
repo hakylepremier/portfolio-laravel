@@ -19,13 +19,13 @@
     ];
 @endphp
 
-<div class="flex flex-wrap overflow-hidden rounded-[14px] bg-raised text-paper" x-data="{ release: 0, releases: @js($releases) }">
+<div class="flex flex-wrap overflow-hidden rounded-[14px] bg-raised text-paper" x-data="catalogueReleases(@js($releases))">
     <div class="min-w-0 flex-[999_1_460px] p-[clamp(20px,3vw,44px)]">
         <div class="grid grid-cols-2 gap-x-6 pb-3 text-[17px] text-soft" aria-hidden="true">
             <span>Name on the bill</span>
             <span>What it is</span>
         </div>
-        <ul>
+        <ul x-ref="names">
             @foreach ($names as $i => $name)
                 <li class="grid min-h-17 grid-cols-2 items-center gap-x-6 border-t border-line py-2 leading-[1.3]">
                     <span class="number min-w-0 text-[clamp(15px,1.5vw,19px)]">{{ $name }}</span>

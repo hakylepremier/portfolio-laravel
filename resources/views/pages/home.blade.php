@@ -58,7 +58,7 @@
         <section id="contact" class="band pt-[clamp(88px,11vw,160px)] pb-[clamp(56px,6vw,88px)]">
             <h2 class="title-small mb-4">Hit one of these problems yourself? Tell me how you solved it.</h2>
             <a href="mailto:{{ $email }}"
-                class="link-large inline-block max-w-full text-[clamp(25px,6.6vw,96px)] leading-[1.15] font-[560] tracking-[-0.045em]">{{ $email }}</a>
+                class="link-large [--line-gap:0.026em] inline-block max-w-full text-[clamp(25px,6.6vw,96px)] leading-[1.15] font-[560] tracking-[-0.045em]">{{ $email }}</a>
             <div class="mt-[clamp(56px,6vw,88px)] grid gap-x-8 gap-y-10 wide:grid-cols-2">
                 <div class="flex flex-col items-start gap-1">
                     <a href="https://www.linkedin.com/in/humphrey-yeboah-9850881b3/" class="py-[9px]">LinkedIn</a>

@@ -10,6 +10,13 @@
     --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
+/* How far a hover effect has spread: 0 is not at all, 1 is all the way. */
+@property --grow {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
+
 @layer base {
     html {
         scroll-behavior: smooth;
@@ -30,6 +37,7 @@
     a {
         text-decoration: underline var(--color-blue) 3px;
         text-underline-offset: 6px;
+        transition: text-decoration-color 150ms;
 
         &:hover {
             text-decoration-color: currentColor;
@@ -138,14 +146,65 @@
         letter-spacing: -0.015em;
     }
 
-    /* Links inside large text: the underline scales with the letters. */
-    .link-large {
-        text-decoration-thickness: 0.065em;
-        text-underline-offset: 0.12em;
+    /* Links whose underline grows out from the cursor. resources/js/hover-origin.js
+       sets --origin-x to where the cursor came in; the keyboard starts at the left.
+       The lines are backgrounds, because a real underline can't be drawn in part. */
+    .link-large,
+    .link-quiet {
+        --line-rest: var(--color-blue);
+        --line-hover: currentColor;
+        --line-size: calc(var(--grow) * 100%);
+        --line-start: calc((1 - var(--grow)) * var(--origin-x, 0px));
+
+        box-decoration-break: clone;
+        background-image: linear-gradient(var(--line-hover) 0 0), linear-gradient(var(--line-rest) 0 0);
+        background-position:
+            var(--line-start) calc(100% - var(--line-gap)),
+            0 calc(100% - var(--line-gap));
+        background-size:
+            var(--line-size) var(--line-width),
+            100% var(--line-width);
+        background-repeat: no-repeat;
+        text-decoration: none;
+        transition: --grow 280ms ease-out;
+
+        &:hover,
+        &:focus-visible,
+        .group:hover &,
+        .group:focus-visible & {
+            --grow: 1;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            --line-hover: color-mix(in srgb, currentColor calc(var(--grow) * 100%), transparent);
+            --line-size: 100%;
+            --line-start: 0px;
+        }
+
+        /* High contrast mode removes backgrounds. */
+        @media (forced-colors: active) {
+            text-decoration: underline;
+        }
     }
 
-    .link-quiet:not(:hover) {
-        text-decoration-line: none;
+    /* No underline until hover. */
+    .link-quiet {
+        --line-rest: transparent;
+        --line-width: 3px;
+        --line-gap: 7px;
+    }
+
+    /* Links inside large text: the underline scales with the letters. The shadow
+       has the colour of the band and leaves a gap around letters like g and y. */
+    .link-large {
+        --line-width: 0.065em;
+        --line-gap: 0.056em;
+
+        text-shadow:
+            0.05em 0 var(--band),
+            -0.05em 0 var(--band),
+            0.035em 0.035em var(--band),
+            -0.035em 0.035em var(--band);
     }
 
     .number {
@@ -158,13 +217,44 @@
         font-size: 17px;
     }
 
+    /* The hover colour spreads as a circle from the cursor, or from the middle for
+       the keyboard. Touch screens have no hover, so there it only dips. */
+    .button,
+    .button-blue {
+        --spread: radial-gradient(
+            circle farthest-corner at var(--origin-x, 50%) var(--origin-y, 50%),
+            var(--fill-hover) calc(var(--grow) * 100%),
+            transparent calc(var(--grow) * (100% + 1px))
+        );
+
+        background-image: var(--spread);
+        transition: --grow 280ms ease-out, opacity 150ms, scale 150ms;
+
+        &:focus-visible {
+            --grow: 1;
+        }
+
+        @media (hover: hover) {
+            &:hover {
+                --grow: 1;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            --fade: color-mix(in srgb, var(--fill-hover) calc(var(--grow) * 100%), transparent);
+            --spread: linear-gradient(var(--fade) 0 0);
+        }
+    }
+
     .button {
+        --fill-hover: var(--color-soft);
+
         display: inline-flex;
         align-items: center;
         min-height: 56px;
         padding: 12px 26px;
         border-radius: 8px;
-        background: var(--color-paper);
+        background-color: var(--color-paper);
         color: var(--color-ink);
         font-size: 20px;
         font-weight: 600;
@@ -172,33 +262,25 @@
         letter-spacing: -0.01em;
         text-decoration: none;
 
-        &:hover {
-            background: var(--color-soft);
-        }
-
         .band-light &,
         .band-blue & {
-            background: var(--color-ink);
-            color: var(--color-paper);
+            --fill-hover: var(--color-line);
 
-            &:hover {
-                background: var(--color-line);
-            }
+            background-color: var(--color-ink);
+            color: var(--color-paper);
         }
     }
 
     .button-blue {
+        --fill-hover: #0f6fd0;
+
         min-height: 54px;
         padding-inline: 28px;
         border-radius: 8px;
-        background: var(--color-blue);
+        background-color: var(--color-blue);
         color: #fff;
         font-size: 20px;
         font-weight: 700;
-
-        &:hover {
-            background: #0f6fd0;
-        }
 
         &:disabled {
             opacity: 0.6;
@@ -211,6 +293,11 @@
         border: 1px solid var(--color-bar);
         border-radius: 8px;
         font-size: 16px;
+        transition: background-color 150ms, border-color 150ms, color 150ms, scale 150ms;
+
+        &:hover {
+            border-color: var(--color-bar-light);
+        }
 
         &[aria-pressed='true'] {
             background: var(--color-paper);
@@ -225,9 +312,54 @@
         background: var(--color-raised);
         color: var(--color-paper);
         font-size: 18px;
+        transition: border-color 150ms;
+
+        &:hover {
+            border-color: var(--color-bar-light);
+        }
 
         &[aria-invalid='true'] {
             border-color: var(--color-amber);
+        }
+    }
+
+    /* A project on the projects page. The picture and the title are two links to
+       the same page, so pointing at either one lights up both. */
+    .card {
+        img {
+            transition: scale 300ms ease-out;
+        }
+
+        &:has(a:hover) .link-large {
+            --grow: 1;
+        }
+    }
+
+    .grip {
+        transition: scale 150ms;
+    }
+
+    /* Everything that moves or changes size. People who ask their device for
+       less motion only get the colour changes above. */
+    @media (prefers-reduced-motion: no-preference) {
+        .button,
+        .button-blue,
+        .pill {
+            &:active {
+                scale: 0.97;
+            }
+        }
+
+        .card:has(a:hover) img {
+            scale: 1.03;
+        }
+
+        .scrub:hover ~ .grip {
+            scale: 1.1;
+        }
+
+        .scrub:active ~ .grip {
+            scale: 0.95;
         }
     }
 
@@ -451,6 +583,16 @@
 
         th {
             font-weight: 600;
+        }
+
+        th button {
+            text-decoration: underline transparent 2px;
+            text-underline-offset: 6px;
+            transition: text-decoration-color 150ms;
+
+            &:hover {
+                text-decoration-color: currentColor;
+            }
         }
 
         tr + tr,

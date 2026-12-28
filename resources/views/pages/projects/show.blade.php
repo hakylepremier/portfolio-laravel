@@ -69,7 +69,7 @@
         <nav aria-label="Read next">
             <a href="{{ route('projects.show', $next) }}" class="band group block py-[clamp(48px,6vw,88px)] no-underline">
                 <span class="block text-(--soft)">Read next</span>
-                <span class="title-next link-large mt-2 block decoration-blue group-hover:underline">{{ $next->title }}</span>
+                <span class="title-next mt-2 block"><span class="link-large link-quiet">{{ $next->title }}</span></span>
             </a>
         </nav>
     @endif
