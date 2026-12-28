@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
-import { bunny } from 'laravel-vite-plugin/fonts';
+import { local } from 'laravel-vite-plugin/fonts';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
@@ -10,8 +10,22 @@ export default defineConfig({
             assets: ['resources/images/**'],
             refresh: true,
             fonts: [
-                bunny('Figtree', {
-                    weights: [400, 500, 600],
+                // Variable fonts: one file holds every weight, and Inter also adapts to the text size.
+                local('Inter', {
+                    variants: [
+                        {
+                            src: 'node_modules/@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2',
+                            weight: '100 900',
+                        },
+                    ],
+                }),
+                local('JetBrains Mono', {
+                    variants: [
+                        {
+                            src: 'node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2',
+                            weight: '100 800',
+                        },
+                    ],
                 }),
             ],
         }),

@@ -1,116 +1,601 @@
 @import 'tailwindcss';
-@import '@fortawesome/fontawesome-free/css/fontawesome.min.css' layer(components);
-@import '@fortawesome/fontawesome-free/css/brands.min.css' layer(components);
-@import '@fortawesome/fontawesome-free/css/solid.min.css' layer(components);
-@import 'highlight.js/styles/default.min.css';
-@import 'highlight.js/styles/night-owl.min.css' (prefers-color-scheme: dark);
-
-@plugin '@tailwindcss/typography';
-@plugin 'daisyui' {
-    themes: dark --prefersdark;
-}
-@plugin 'daisyui/theme' {
-    name: 'mytheme';
-    default: true;
-    color-scheme: light;
-    --color-base-100: #ffffff;
-    --color-base-200: #f2f2f2;
-    --color-base-300: #e5e6e6;
-    --color-base-content: #4b5563;
-    --color-primary: #ef4444;
-    --color-primary-content: #ffffff;
-    --color-secondary: #daa507;
-    --color-secondary-content: #110a00;
-    --color-accent: #8ec7d2;
-    --color-accent-content: #070e10;
-    --color-neutral: #0d6a87;
-    --color-neutral-content: #ffffff;
-    --color-info: #00b5ff;
-    --color-info-content: #000000;
-    --color-success: #00a96e;
-    --color-success-content: #000000;
-    --color-warning: #ffbe00;
-    --color-warning-content: #000000;
-    --color-error: #ff5861;
-    --color-error-content: #000000;
-    --radius-selector: 1rem;
-    --radius-field: 0.5rem;
-    --radius-box: 1rem;
-    --size-selector: 0.25rem;
-    --size-field: 0.3rem;
-    --border: 1px;
-    --depth: 0;
-    --noise: 0;
-}
-
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../vendor/robsontenorio/mary/src/View/Components/**/*.php';
+@import 'highlight.js/styles/night-owl.min.css' layer(base);
 
 @theme {
-    --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --breakpoint-wide: 821px;
 
-    /* Softer reds than the Tailwind defaults, to match the primary color. */
-    --color-red-500: #ef4444;
-    --color-red-700: #b91c1c;
-    --color-red-800: #991b1b;
+    /* The font files are chosen in vite.config.js. */
+    --font-sans: var(--font-inter), system-ui, sans-serif;
+    --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+    /* Dark surfaces, darkest first */
+    --color-ink: #101922;
+    --color-raised: #1a2734;
+    --color-panel: #233648;
+    --color-line: #33485d;
+
+    /* Light surfaces */
+    --color-paper: #f6f7f8;
+    --color-fill: #e1e7ed;
+    --color-stripe: #e4e9ee;
+
+    /* Secondary text on dark */
+    --color-soft: #c3d2e1;
+    --color-quiet: #92adc9;
+
+    /* Neutral chart fills */
+    --color-bar: #6f8ca9;
+    --color-bar-light: #a9bdd1;
+
+    /* Blue is the main or correct thing, amber a problem, green a finished step.
+       White on blue only at 24px and up, or 19px bold. */
+    --color-blue: #137fec;
+    --color-amber: #f59e0b;
+    --color-green: #22c55e;
 }
 
 @layer base {
-    :root {
-        --fa-width: auto;
+    html {
+        scroll-behavior: smooth;
+
+        @media (prefers-reduced-motion: reduce) {
+            scroll-behavior: auto;
+        }
+    }
+
+    body {
+        background: var(--color-ink);
+        color: var(--color-paper);
+        font-optical-sizing: auto;
+        font-size: 19px;
+        line-height: 1.55;
+    }
+
+    a {
+        text-decoration: underline var(--color-blue) 3px;
+        text-underline-offset: 6px;
+
+        &:hover {
+            text-decoration-color: currentColor;
+        }
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-blue);
+        outline-offset: 3px;
     }
 
     [x-cloak] {
-        display: none;
+        display: none !important;
     }
 }
 
 @layer components {
-    .hero-background {
-        background-color: #fff;
-        background-image: radial-gradient(var(--color-neutral) 0.5px, transparent 0.5px);
-        background-size: 30px 30px;
+    /* Full-width bands. The content stops growing at about 1300px. */
+    .band {
+        --soft: var(--color-soft);
+        --quiet: var(--color-quiet);
+        --band: var(--color-ink);
 
-        @media (prefers-color-scheme: dark) {
-            background-color: var(--color-gray-800);
-            background-image: url('../images/bgrnd.jpg');
-            background-size: auto;
-            background-blend-mode: multiply;
+        padding-inline: max(clamp(20px, 5vw, 72px), calc((100% - 1440px) / 2 + 72px));
+        background: var(--band);
+        color: var(--color-paper);
+    }
+
+    .band-light {
+        --soft: var(--color-line);
+        --quiet: #4a5f75;
+        --band: var(--color-paper);
+
+        color: var(--color-ink);
+    }
+
+    .band-blue {
+        --soft: #fff;
+        --quiet: #fff;
+        --band: var(--color-blue);
+
+        color: #fff;
+
+        :focus-visible {
+            outline-color: #fff;
+        }
+
+        .caption {
+            max-width: 44ch;
+            font-size: 24px;
+            font-weight: 500;
+            line-height: 1.4;
         }
     }
-}
 
-.contact-form {
-    hr {
-        border-color: var(--color-gray-200);
+    .title-page,
+    .title-hero,
+    .title-band,
+    .title-next {
+        font-weight: 560;
+        text-wrap: balance;
     }
 
-    .fieldset {
-        gap: 0;
+    .title-page {
+        max-width: 12ch;
+        font-size: clamp(44px, 8vw, 118px);
+        line-height: 0.98;
+        letter-spacing: -0.05em;
     }
 
-    .fieldset-legend {
-        padding: 0 0.25rem 0.375rem;
-        font-size: var(--text-sm);
-        line-height: var(--text-sm--line-height);
-        color: inherit;
+    .title-hero {
+        max-width: 16ch;
+        font-size: clamp(42px, 7vw, 100px);
+        line-height: 0.98;
+        letter-spacing: -0.045em;
     }
 
-    .fieldset svg {
-        width: 1.25rem;
-        height: 1.25rem;
-        color: var(--color-gray-400);
-        opacity: 1;
+    .title-band {
+        font-size: clamp(36px, 5.2vw, 76px);
+        line-height: 1.02;
+        letter-spacing: -0.04em;
     }
 
-    .fieldset-label {
-        padding: 0.5rem 0.25rem 0;
-        color: var(--color-gray-400);
+    .title-next {
+        font-size: clamp(32px, 4.6vw, 68px);
+        line-height: 1.05;
+        letter-spacing: -0.04em;
     }
 
-    ::placeholder {
-        color: var(--color-gray-500);
-        opacity: 1;
+    .title-part {
+        font-size: clamp(26px, 2.4vw, 34px);
+        font-weight: 600;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+    }
+
+    .title-small {
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 1.55;
+        letter-spacing: -0.015em;
+    }
+
+    /* Links inside large text: the underline scales with the letters. */
+    .link-large {
+        text-decoration-thickness: 0.065em;
+        text-underline-offset: 0.12em;
+    }
+
+    .link-quiet:not(:hover) {
+        text-decoration-line: none;
+    }
+
+    .number {
+        font-family: var(--font-mono);
+        letter-spacing: -0.02em;
+    }
+
+    .caption {
+        color: var(--quiet);
+        font-size: 17px;
+    }
+
+    .button {
+        display: inline-flex;
+        align-items: center;
+        min-height: 56px;
+        padding: 12px 26px;
+        border-radius: 8px;
+        background: var(--color-paper);
+        color: var(--color-ink);
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+
+        &:hover {
+            background: var(--color-soft);
+        }
+
+        .band-light &,
+        .band-blue & {
+            background: var(--color-ink);
+            color: var(--color-paper);
+
+            &:hover {
+                background: var(--color-line);
+            }
+        }
+    }
+
+    .button-blue {
+        min-height: 54px;
+        padding-inline: 28px;
+        border-radius: 8px;
+        background: var(--color-blue);
+        color: #fff;
+        font-size: 20px;
+        font-weight: 700;
+
+        &:hover {
+            background: #0f6fd0;
+        }
+
+        &:disabled {
+            opacity: 0.6;
+        }
+    }
+
+    .pill {
+        min-height: 44px;
+        padding-inline: 14px;
+        border: 1px solid var(--color-bar);
+        border-radius: 8px;
+        font-size: 16px;
+
+        &[aria-pressed='true'] {
+            background: var(--color-paper);
+            color: var(--color-ink);
+        }
+    }
+
+    .field {
+        padding: 12px 14px;
+        border: 1px solid var(--color-bar);
+        border-radius: 8px;
+        background: var(--color-raised);
+        color: var(--color-paper);
+        font-size: 18px;
+
+        &[aria-invalid='true'] {
+            border-color: var(--color-amber);
+        }
+    }
+
+    /* An invisible range input over a drawing. It gives keyboard, touch and
+       screen reader support without any extra code. */
+    .scrub {
+        appearance: none;
+        position: absolute;
+        margin: 0;
+        opacity: 0;
+        cursor: ew-resize;
+        touch-action: pan-y;
+
+        &::-webkit-slider-thumb {
+            appearance: none;
+            width: 44px;
+            height: 100%;
+        }
+
+        &:focus-visible ~ .grip {
+            outline: 3px solid var(--color-amber);
+            outline-offset: 3px;
+        }
+    }
+
+    /* The table that opens the homepage. Two layers of the same size lie on top
+       of each other, and the clean one is cut off at --seam. The line rests
+       between two columns, so change --seam if the columns change. */
+    .hero {
+        --seam: 51%;
+
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+
+        @media (width <= 820px) {
+            --seam: 42%;
+        }
+    }
+
+    .hero-layer {
+        padding-top: clamp(40px, 5vw, 72px);
+        background: var(--color-paper);
+        color: var(--color-ink);
+
+        > :not(table) {
+            margin-inline: clamp(20px, 5vw, 72px);
+        }
+    }
+
+    .hero-clean {
+        position: absolute;
+        inset: 0;
+        background: var(--color-ink);
+        color: var(--color-paper);
+        clip-path: inset(-2px 0 -2px var(--seam));
+    }
+
+    .hero-line,
+    .hero-grip {
+        position: absolute;
+        left: var(--seam);
+        background: var(--color-blue);
+        pointer-events: none;
+    }
+
+    .hero-line {
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        margin-left: -2px;
+    }
+
+    .hero-grip {
+        bottom: 470px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 56px;
+        height: 56px;
+        margin-left: -28px;
+        border-radius: 50%;
+    }
+
+    .claims {
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-family: var(--font-mono);
+        font-size: clamp(15px, 1.45vw, 20px);
+        text-align: left;
+
+        th,
+        td {
+            height: 50px;
+            padding: 0 12px;
+            overflow: hidden;
+            font-weight: 400;
+            white-space: nowrap;
+        }
+
+        th {
+            height: 42px;
+            font-size: 16px;
+        }
+
+        tr > :first-child {
+            width: 33%;
+            padding-left: clamp(20px, 5vw, 72px);
+        }
+
+        tr > :nth-child(2) {
+            width: 19%;
+        }
+
+        tr > :nth-child(3) {
+            width: 16%;
+        }
+
+        tr > :nth-child(4) {
+            width: 14%;
+        }
+
+        tr > :last-child {
+            width: 18%;
+            padding-right: clamp(20px, 5vw, 72px);
+            text-align: right;
+        }
+
+        tbody tr:nth-child(odd) {
+            background: var(--color-stripe);
+        }
+
+        .hero-clean & {
+            th,
+            td:first-child,
+            td:nth-child(4) {
+                font-family: var(--font-sans);
+            }
+
+            th {
+                color: var(--color-quiet);
+            }
+
+            tbody tr:nth-child(odd) {
+                background: var(--color-raised);
+            }
+        }
+
+        @media (width <= 820px) {
+            font-size: 14px;
+
+            th,
+            td {
+                padding-inline: 6px;
+            }
+
+            tr > :nth-child(3),
+            tr > :nth-child(4) {
+                display: none;
+            }
+
+            tr > :first-child {
+                width: 42%;
+            }
+
+            tr > :nth-child(2) {
+                width: 32%;
+            }
+
+            tr > :last-child {
+                width: 26%;
+            }
+        }
+    }
+
+    /* One part of a case study: heading on the left, everything else on the right. */
+    .part {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px 32px;
+        padding-block: clamp(36px, 4.4vw, 64px);
+
+        @media (width >= 821px) {
+            grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+        }
+    }
+
+    .panel {
+        border-radius: 12px;
+        background: var(--color-panel);
+        color: var(--color-paper);
+        padding: clamp(20px, 3vw, 36px);
+
+        figcaption {
+            margin-top: 22px;
+            color: #dce5ee;
+            font-size: 17px;
+        }
+    }
+
+    .data-table {
+        overflow-x: auto;
+        border-radius: 12px;
+        background: var(--color-raised);
+        color: var(--color-paper);
+
+        table {
+            width: 100%;
+            min-width: 560px;
+            border-collapse: collapse;
+            font-size: 18px;
+            text-align: left;
+        }
+
+        th,
+        td {
+            padding: 14px 18px;
+        }
+
+        th {
+            font-weight: 600;
+        }
+
+        tr + tr,
+        thead,
+        tfoot {
+            border-bottom: 1px solid var(--color-line);
+        }
+
+        tbody tr:not(:last-child) {
+            border-bottom: 1px solid var(--color-line);
+        }
+
+        tbody tr:last-child,
+        tfoot {
+            border-bottom: 0;
+        }
+
+        code {
+            font-size: 15px;
+        }
+
+        /* <mark> in Markdown points out a problem. */
+        mark {
+            background: none;
+            color: var(--color-amber);
+        }
+    }
+
+    /* Markdown written in the admin panel. */
+    .reading {
+        > * + * {
+            margin-top: 18px;
+        }
+
+        > p,
+        > ul,
+        > ol,
+        > blockquote,
+        > h1,
+        > h2,
+        > h3,
+        > h4 {
+            max-width: 36em;
+        }
+
+        > h1,
+        > h2,
+        > h3,
+        > h4 {
+            margin-top: 40px;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        > h1,
+        > h2 {
+            font-size: clamp(26px, 2.4vw, 34px);
+        }
+
+        > h3,
+        > h4 {
+            font-size: 24px;
+        }
+
+        > :first-child {
+            margin-top: 0;
+        }
+
+        ul,
+        ol {
+            padding-left: 1.3em;
+            list-style: disc;
+        }
+
+        ol {
+            list-style: decimal;
+        }
+
+        li + li {
+            margin-top: 6px;
+        }
+
+        blockquote {
+            padding-left: 20px;
+            border-left: 4px solid var(--color-bar-light);
+        }
+
+        img {
+            border-radius: 12px;
+        }
+
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.92em;
+        }
+
+        > pre {
+            margin-top: 24px;
+            padding: 24px;
+            overflow-x: auto;
+            border: 1px solid var(--color-line);
+            border-radius: 12px;
+            background: #0b121a;
+            color: #dce5ee;
+            font-size: 16px;
+            font-variant-ligatures: none;
+            line-height: 1.6;
+
+            code.hljs {
+                padding: 0;
+                background: none;
+            }
+
+            .hljs-comment {
+                color: var(--color-quiet);
+            }
+        }
+
+        > .data-table {
+            margin-top: 28px;
+        }
     }
 }
