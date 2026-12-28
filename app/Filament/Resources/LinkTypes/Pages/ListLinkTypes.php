@@ -3,8 +3,8 @@
 namespace App\Filament\Resources\LinkTypes\Pages;
 
 use App\Filament\Resources\LinkTypes\LinkTypeResource;
+use App\Filament\Support\ListRecords;
 use Filament\Actions\CreateAction;
-use Filament\Resources\Pages\ListRecords;
 
 class ListLinkTypes extends ListRecords
 {

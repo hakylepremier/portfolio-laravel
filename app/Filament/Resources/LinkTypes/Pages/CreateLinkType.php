@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\LinkTypes\Pages;
 
 use App\Filament\Resources\LinkTypes\LinkTypeResource;
-use Filament\Resources\Pages\CreateRecord;
+use App\Filament\Support\CreateRecord;
 
 class CreateLinkType extends CreateRecord
 {

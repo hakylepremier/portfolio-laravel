@@ -3,8 +3,8 @@
 namespace App\Filament\Resources\Kinds\Pages;
 
 use App\Filament\Resources\Kinds\KindResource;
+use App\Filament\Support\EditRecord;
 use Filament\Actions\DeleteAction;
-use Filament\Resources\Pages\EditRecord;
 
 class EditKind extends EditRecord
 {

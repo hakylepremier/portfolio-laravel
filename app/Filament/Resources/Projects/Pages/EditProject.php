@@ -3,9 +3,9 @@
 namespace App\Filament\Resources\Projects\Pages;
 
 use App\Filament\Resources\Projects\ProjectResource;
+use App\Filament\Support\EditRecord;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
-use Filament\Resources\Pages\EditRecord;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Components\View;
@@ -36,6 +36,17 @@ class EditProject extends EditRecord
                         ]),
                 ]),
         ]);
+    }
+
+    public function getSubheading(): string
+    {
+        $project = $this->getRecord();
+
+        return match (true) {
+            ! $project->published => 'Draft. Only you can see it.',
+            $project->section !== null => "Live on the homepage, under {$project->section->getLabel()}.",
+            default => 'Live on the projects page.',
+        };
     }
 
     protected function getHeaderActions(): array

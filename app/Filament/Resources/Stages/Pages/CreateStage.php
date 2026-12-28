@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\Stages\Pages;
 
 use App\Filament\Resources\Stages\StageResource;
-use Filament\Resources\Pages\CreateRecord;
+use App\Filament\Support\CreateRecord;
 
 class CreateStage extends CreateRecord
 {

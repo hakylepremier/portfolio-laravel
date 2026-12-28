@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\Types\Pages;
 
 use App\Filament\Resources\Types\TypeResource;
-use Filament\Resources\Pages\CreateRecord;
+use App\Filament\Support\CreateRecord;
 
 class CreateType extends CreateRecord
 {

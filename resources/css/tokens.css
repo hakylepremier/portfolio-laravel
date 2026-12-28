@@ -1,0 +1,27 @@
+/* The colours of the website and the admin panel. */
+@theme {
+    /* Dark surfaces, darkest first */
+    --color-ink: #101922;
+    --color-raised: #1a2734;
+    --color-panel: #233648;
+    --color-line: #33485d;
+
+    /* Light surfaces */
+    --color-paper: #f6f7f8;
+    --color-fill: #e1e7ed;
+    --color-stripe: #e4e9ee;
+
+    /* Secondary text on dark */
+    --color-soft: #c3d2e1;
+    --color-quiet: #92adc9;
+
+    /* Neutral chart fills */
+    --color-bar: #6f8ca9;
+    --color-bar-light: #a9bdd1;
+
+    /* Blue is the main or correct thing, amber a problem, green a finished step.
+       White on blue only at 24px and up, or 19px bold. */
+    --color-blue: #137fec;
+    --color-amber: #f59e0b;
+    --color-green: #22c55e;
+}

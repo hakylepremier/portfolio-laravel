@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\Links\Pages;
 
 use App\Filament\Resources\Links\LinkResource;
-use Filament\Resources\Pages\CreateRecord;
+use App\Filament\Support\CreateRecord;
 
 class CreateLink extends CreateRecord
 {

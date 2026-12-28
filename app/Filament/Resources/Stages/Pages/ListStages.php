@@ -3,8 +3,8 @@
 namespace App\Filament\Resources\Stages\Pages;
 
 use App\Filament\Resources\Stages\StageResource;
+use App\Filament\Support\ListRecords;
 use Filament\Actions\CreateAction;
-use Filament\Resources\Pages\ListRecords;
 
 class ListStages extends ListRecords
 {

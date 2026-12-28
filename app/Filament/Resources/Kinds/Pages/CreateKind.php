@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\Kinds\Pages;
 
 use App\Filament\Resources\Kinds\KindResource;
-use Filament\Resources\Pages\CreateRecord;
+use App\Filament\Support\CreateRecord;
 
 class CreateKind extends CreateRecord
 {

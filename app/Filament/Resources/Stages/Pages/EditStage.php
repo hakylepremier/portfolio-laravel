@@ -3,8 +3,8 @@
 namespace App\Filament\Resources\Stages\Pages;
 
 use App\Filament\Resources\Stages\StageResource;
+use App\Filament\Support\EditRecord;
 use Filament\Actions\DeleteAction;
-use Filament\Resources\Pages\EditRecord;
 
 class EditStage extends EditRecord
 {

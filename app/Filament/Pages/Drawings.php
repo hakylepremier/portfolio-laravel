@@ -8,6 +8,7 @@ use App\Models\Project;
 use BackedEnum;
 use Filament\Pages\Page;
 use Filament\Support\Icons\Heroicon;
+use UnitEnum;
 
 /**
  * Every custom drawing, working as it does on the website.
@@ -16,7 +17,11 @@ class Drawings extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPaintBrush;
 
-    protected static ?int $navigationSort = 10;
+    protected static string|UnitEnum|null $navigationGroup = 'Website';
+
+    protected static ?int $navigationSort = 3;
+
+    protected ?string $subheading = 'Every custom drawing, working as it does on the site.';
 
     protected string $view = 'filament.pages.drawings';
 

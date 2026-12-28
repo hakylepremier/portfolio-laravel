@@ -3,8 +3,8 @@
 namespace App\Filament\Resources\Types\Pages;
 
 use App\Filament\Resources\Types\TypeResource;
+use App\Filament\Support\ListRecords;
 use Filament\Actions\CreateAction;
-use Filament\Resources\Pages\ListRecords;
 
 class ListTypes extends ListRecords
 {

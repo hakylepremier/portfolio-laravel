@@ -3,8 +3,8 @@
 namespace App\Filament\Resources\Stacks\Pages;
 
 use App\Filament\Resources\Stacks\StackResource;
+use App\Filament\Support\ListRecords;
 use Filament\Actions\CreateAction;
-use Filament\Resources\Pages\ListRecords;
 
 class ListStacks extends ListRecords
 {

@@ -7,18 +7,25 @@ use App\Filament\Resources\Types\Pages\EditType;
 use App\Filament\Resources\Types\Pages\ListTypes;
 use App\Filament\Resources\Types\Schemas\TypeForm;
 use App\Filament\Resources\Types\Tables\TypesTable;
+use App\Filament\Support\Resource;
 use App\Models\Type;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class TypeResource extends Resource
 {
     protected static ?string $model = Type::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::Swatch;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedSwatch;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Labels';
+
+    protected static ?int $navigationSort = 3;
+
+    protected static ?string $intro = 'What sort of project it is. Shown on the projects page.';
 
     public static function form(Schema $schema): Schema
     {

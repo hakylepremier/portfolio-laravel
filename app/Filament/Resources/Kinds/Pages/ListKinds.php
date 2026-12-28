@@ -3,8 +3,8 @@
 namespace App\Filament\Resources\Kinds\Pages;
 
 use App\Filament\Resources\Kinds\KindResource;
+use App\Filament\Support\ListRecords;
 use Filament\Actions\CreateAction;
-use Filament\Resources\Pages\ListRecords;
 
 class ListKinds extends ListRecords
 {

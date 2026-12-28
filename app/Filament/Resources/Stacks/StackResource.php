@@ -7,18 +7,25 @@ use App\Filament\Resources\Stacks\Pages\EditStack;
 use App\Filament\Resources\Stacks\Pages\ListStacks;
 use App\Filament\Resources\Stacks\Schemas\StackForm;
 use App\Filament\Resources\Stacks\Tables\StacksTable;
+use App\Filament\Support\Resource;
 use App\Models\Stack;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class StackResource extends Resource
 {
     protected static ?string $model = Stack::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedSquare3Stack3d;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Labels';
+
+    protected static ?int $navigationSort = 1;
+
+    protected static ?string $intro = 'The tools behind "Built with" on a project page.';
 
     public static function form(Schema $schema): Schema
     {

@@ -1,0 +1,108 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+@import '../../tokens.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+/* The panel follows the website: a dark frame, light content and large, tight headings.
+   Colours come from tokens.css, and the grey and blue steps from AdminPanelProvider. */
+
+@layer components {
+    .fi-topbar,
+    .fi-body-has-topbar .fi-sidebar-header {
+        @apply bg-ink shadow-none ring-0;
+    }
+
+    .fi-topbar .fi-icon-btn {
+        @apply text-soft hover:text-paper;
+    }
+
+    .fi-body .fi-sidebar.fi-sidebar {
+        @apply bg-ink;
+    }
+
+    /* Carries the dark sidebar on below the last item on long pages. */
+    @media (width >= 64rem) {
+        .fi-body-has-navigation .fi-layout {
+            background: linear-gradient(to right, var(--color-ink) var(--sidebar-width), transparent var(--sidebar-width));
+        }
+    }
+
+    .fi-sidebar-group-label {
+        @apply text-quiet;
+    }
+
+    .fi-sidebar-item .fi-sidebar-item-btn {
+        & > .fi-sidebar-item-label {
+            @apply text-soft;
+        }
+
+        & > .fi-icon {
+            @apply text-quiet;
+        }
+    }
+
+    .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn {
+        @apply hover:bg-raised focus-visible:bg-raised;
+    }
+
+    .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+        @apply bg-panel;
+
+        & > .fi-sidebar-item-label {
+            @apply font-semibold text-paper;
+        }
+
+        & > .fi-icon {
+            @apply text-primary-400;
+        }
+    }
+
+    .fi-sidebar-group-btn .fi-icon {
+        @apply text-quiet;
+    }
+
+    .fi-sidebar :focus-visible,
+    .fi-topbar :focus-visible {
+        outline: 2px solid var(--color-blue);
+        outline-offset: 2px;
+    }
+
+    .fi-header-heading {
+        font-size: clamp(2rem, 3.4vw, 3.25rem);
+        font-weight: 560;
+        line-height: 1.02;
+        letter-spacing: -0.04em;
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+    }
+
+    .fi-header-subheading {
+        @apply mt-3 text-base;
+    }
+
+    .fi-section-header-heading,
+    .fi-modal-heading {
+        @apply text-lg font-semibold tracking-tight;
+    }
+
+    .fi-btn {
+        @apply font-semibold;
+    }
+
+    /* The logo's hexagon, uncropped. */
+    .fi-user-avatar {
+        @apply rounded-none object-contain;
+    }
+
+    .fi-simple-layout {
+        @apply bg-ink;
+    }
+
+    .fi-simple-header-heading {
+        font-size: 2.25rem;
+        font-weight: 560;
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+    }
+}
