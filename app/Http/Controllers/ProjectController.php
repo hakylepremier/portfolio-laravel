@@ -16,7 +16,7 @@ class ProjectController extends Controller
         abort_unless($project->published || $request->user()?->hasRole('Super Admin'), 404);
 
         return view('pages.projects.show', [
-            'project' => $project->load(['category', 'links.link_type', 'stacks']),
+            'project' => $project->load(['links.link_type', 'stacks']),
         ]);
     }
 }

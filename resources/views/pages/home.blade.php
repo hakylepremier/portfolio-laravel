@@ -1,119 +1,74 @@
 @php
     $skills = [
-        'HTML & CSS', 'JavaScript', 'Tailwind CSS', 'React JS', 'Sass', 'Pug JS', 'Laravel', 'Inertia JS', 'Livewire',
-        'React Native', 'Expo Router',
+        'Data' => 'Python, SQL, Polars, Postgres, Prefect, Pydantic',
+        'Web' => 'TypeScript, React, Next.js, Laravel, Django, FastAPI',
+        'In production, still learning' => 'Go, Temporal',
+        'Shipping it' => 'Docker, GitHub Actions',
     ];
+    $email = config('app.public_email');
 @endphp
 
-<x-layouts::app>
-    <div class="min-h-screen bg-gray-100 dark:bg-gray-900 dark:text-white" data-theme="mytheme">
-        <header class="flex flex-col h-screen hero-background">
-            <div class="bg-gray-200 border-b border-gray-100 dark:bg-gray-800 dark:border-gray-700">
-                <x-navigation class="max-w-6xl p-4 m-auto" panel="bg-gray-200 dark:bg-gray-800"
-                    link="hover:bg-gray-300 dark:hover:bg-gray-900" />
-            </div>
-            <section class="relative flex items-center justify-center flex-1">
-                <div class="relative w-full">
-                    <div class="flex flex-col items-center justify-center max-w-3xl gap-8 pb-12 mx-auto">
-                        <h1 class="px-2 text-3xl font-bold text-center uppercase sm:text-4xl md:text-5xl">
-                            Hello, I'm Humphrey Yeboah
-                        </h1>
-                        <h2 class="px-8 text-center">
-                            I'm a full stack web and mobile app developer, a robotics enthusiast and a lifelong learner.
-                            Let me help put your business online.
-                        </h2>
-                        <a href="#contact" class="text-white btn btn-primary">Let's talk</a>
+<x-layouts::app description="I'm a data and full-stack engineer in Accra. I clean up messy data, then build the API and the screens people use it through.">
+    <x-site-header />
+
+    <main>
+        <x-claims-hero />
+
+        <div id="work">
+            @foreach ($work as $project)
+                <x-work-band :$project />
+            @endforeach
+        </div>
+
+        <section id="side" class="band band-light py-[clamp(80px,9vw,128px)]">
+            <h2 class="title-small mb-10">Web apps I've built on the side</h2>
+            <div class="flex flex-col gap-[clamp(36px,4vw,56px)]">
+                @foreach ($side as $project)
+                    <div class="grid items-baseline gap-x-8 gap-y-2.5 wide:grid-cols-2">
+                        <h3 class="title-band"><a href="{{ route('projects.show', $project) }}" class="link-large">{{ $project->title }}</a></h3>
+                        <p class="text-(--soft)">{{ $project->summary }}</p>
                     </div>
-                    <x-social-links
-                        class="absolute top-0 left-0 flex flex-col gap-1 p-1 bg-gray-300 rounded max-[900px]:hidden dark:bg-gray-800"
-                        link="p-3 hover:bg-accent hover:text-gray-800" />
-                </div>
-            </section>
-        </header>
-
-        <main>
-            <div class="bg-gray-200 dark:bg-gray-800">
-                <section class="max-w-6xl px-8 py-20 mx-auto sm:px-16 lg:py-24" id="about">
-                    <x-section-heading title="About Me" size="text-2xl md:text-3xl" class="pb-16 lg:pb-20">
-                        Here you will find more information about me, what I do, and my current skills mostly in terms of
-                        programming and technology
-                    </x-section-heading>
-                    <div class="grid gap-12 md:grid-cols-2 md:gap-6 lg:gap-4">
-                        <article>
-                            <h4 class="pb-6 text-xl font-bold sm:pb-8">Get to know me!</h4>
-                            <div class="flex flex-col gap-6 pb-8 md:max-w-md dark:text-gray-300">
-                            <p>
-                                I am a Full Stack web developer and mobile app developer based in
-                                Ghana. Check out some of my work in the Projects section.
-                            </p>
-                            <p>
-                                I started my tech journey in high school where I participated in
-                                robotics competitions with my high school. I went on to pursue
-                                Actuarial Science in university where I fell in love with software,
-                                specifically web development. In university I also learnt to make
-                                mobile apps, first with low code tools and then with react native.
-                            </p>
-                            <p>
-                                I also taught robotics during my time in university to broaden my
-                                understanding of technology outside software alone. After completing
-                                my Bachelor's degree I taught basic web development in a high school
-                                for a year.
-                            </p>
-                            <p>
-                                I'm open to job opportunities where I can contribute, learn and
-                                grow. You can also reach out to me if you want me to build your next
-                                website or mobile app.
-                            </p>
-                            </div>
-                            <a href="#contact" class="text-white btn btn-primary">Let's talk</a>
-                        </article>
-                        <article>
-                            <h4 class="pb-6 text-xl font-bold sm:pb-8">Skills</h4>
-                            <div class="text-white">
-                                @foreach ($skills as $skill)
-                                    <div class="inline-flex px-4 py-2 mb-2 text-sm rounded-md bg-neutral">{{ $skill }}</div>
-                                @endforeach
-                            </div>
-                        </article>
-                    </div>
-                </section>
+                @endforeach
             </div>
+            <a href="{{ route('projects.index') }}" class="button mt-14">See all projects</a>
+        </section>
 
-            <section class="max-w-6xl px-4 py-20 mx-auto lg:py-24">
-                <x-section-heading title="Projects" size="text-2xl md:text-3xl" class="pb-12 lg:pb-20">
-                    Here are a few projects I have worked on.
-                </x-section-heading>
-                <div class="flex flex-col items-center justify-center gap-12 sm:gap-20">
-                    @forelse ($projects as $project)
-                        <article>
-                            <div class="p-4 bg-gray-300 rounded-3xl md:p-8 dark:bg-gray-800">
-                                <x-project-image :$project />
-                            </div>
-                            <h3 class="py-6 text-xl font-bold text-center">{{ $project->title }}</h3>
-                            <p class="text-center">{{ $project->summary }}</p>
-                            <div class="flex items-center justify-center gap-4 pt-6">
-                                <a href="{{ route('projects.show', $project) }}" class="text-gray-800 btn btn-accent">Learn More</a>
-                                @foreach ($project->links->where('order', '>=', 10) as $link)
-                                    <a href="{{ $link->url }}" class="text-white btn btn-primary" target="_blank"
-                                        rel="noopener noreferrer">{{ $link->title ?: $link->link_type->title }}</a>
-                                @endforeach
-                            </div>
-                        </article>
-                    @empty
-                        <p class="text-center">No projects available at the moment</p>
-                    @endforelse
+        <section id="about" class="band pt-[clamp(80px,10vw,144px)]">
+            <div class="grid gap-x-8 gap-y-10 wide:grid-cols-12">
+                <div class="wide:col-span-7">
+                    <h2 class="title-small mb-6">About</h2>
+                    <p class="max-w-[30em] text-[clamp(22px,2.3vw,32px)] leading-[1.35] tracking-[-0.015em]">
+                        I studied actuarial science at KNUST and came to software through robotics and web development, which I
+                        then taught for a year. Since 2024 I've built data pipelines and internal web apps at a health insurer in
+                        Accra.
+                    </p>
+                    <p class="mt-6 max-w-[34em] text-(--soft)">
+                        I'm also finishing an MSc in Big Data Analytics at the University of Ghana, with a thesis on survival
+                        models for health data.
+                    </p>
                 </div>
-            </section>
-
-            <div class="bg-gray-200 dark:bg-gray-800">
-                <x-contact-section class="px-4 py-24" />
+                <dl class="flex flex-col gap-[22px] wide:col-span-4 wide:col-start-9">
+                    @foreach ($skills as $area => $tools)
+                        <div>
+                            <dt class="font-semibold">{{ $area }}</dt>
+                            <dd class="mt-1 text-(--soft)">{{ $tools }}</dd>
+                        </div>
+                    @endforeach
+                </dl>
             </div>
-        </main>
-    </div>
+        </section>
 
-    <x-site-footer width="max-w-4xl">
-        <p class="hidden pt-4 text-center text-gray-300 dark:block">
-            Background photo by Felix Mittermeier: https://www.pexels.com/photo/blue-universe-956981/
-        </p>
-    </x-site-footer>
+        <section id="contact" class="band pt-[clamp(88px,11vw,160px)] pb-[clamp(56px,6vw,88px)]">
+            <h2 class="title-small mb-4">Hit one of these problems yourself? Tell me how you solved it.</h2>
+            <a href="mailto:{{ $email }}"
+                class="link-large inline-block max-w-full text-[clamp(25px,6.6vw,96px)] leading-[1.15] font-[560] tracking-[-0.045em]">{{ $email }}</a>
+            <div class="mt-[clamp(56px,6vw,88px)] grid gap-x-8 gap-y-10 wide:grid-cols-2">
+                <div class="flex flex-col items-start gap-1">
+                    <a href="https://www.linkedin.com/in/humphrey-yeboah-9850881b3/" class="py-[9px]">LinkedIn</a>
+                    <a href="https://github.com/hakylepremier" class="py-[9px]">GitHub</a>
+                </div>
+                <livewire:contact-form />
+            </div>
+        </section>
+    </main>
 </x-layouts::app>

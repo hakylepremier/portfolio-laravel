@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\HomepageSection;
 use App\Models\Project;
 use Illuminate\Contracts\View\View;
 
@@ -13,8 +14,11 @@ class HomeController extends Controller
             return view('construction');
         }
 
+        $projects = Project::published()->whereNotNull('section')->get();
+
         return view('pages.home', [
-            'projects' => Project::published()->with('links.link_type')->limit(2)->get(),
+            'work' => $projects->where('section', HomepageSection::Main),
+            'side' => $projects->where('section', HomepageSection::Side),
         ]);
     }
 }

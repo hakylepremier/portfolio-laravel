@@ -4,12 +4,9 @@ use App\Mail\ContactMessage;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
-use Mary\Traits\Toast;
 
 new class extends Component
 {
-    use Toast;
-
     #[Validate('required|string|max:255')]
     public string $name = '';
 
@@ -19,31 +16,44 @@ new class extends Component
     #[Validate('required|string|max:1000')]
     public string $message = '';
 
+    public bool $sent = false;
+
     public function save(): void
     {
+        $this->sent = false;
         $this->validate();
 
         Mail::to(config('app.contact_email'))->send(new ContactMessage($this->name, $this->email, $this->message));
 
         $this->reset();
-        $this->success('Your message has been sent successfully');
+        $this->sent = true;
     }
 };
 ?>
 
-<div class="contact-form p-8 bg-gray-100 rounded-2xl dark:bg-gray-900 dark:text-gray-300" data-theme="mytheme">
-    <x-form wire:submit="save">
-        <x-input label="Name" wire:model="name" placeholder="Enter your name" icon="o-user" clearable
-            class="text-base input-primary dark:border-accent dark:bg-gray-800 dark:text-gray-100" />
+<form wire:submit="save" class="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-[18px] text-[17px]" novalidate>
+    @foreach (['name' => ['Name', 'text'], 'email' => ['Email', 'email'], 'message' => ['Message', null]] as $field => [$label, $type])
+        <div @class(['flex flex-col gap-1.5', 'col-span-full' => ! $type])>
+            <label for="contact-{{ $field }}">{{ $label }}</label>
+            @if ($type)
+                <input type="{{ $type }}" id="contact-{{ $field }}" wire:model="{{ $field }}" autocomplete="{{ $field }}" class="field" required
+                    @error($field) aria-invalid="true" aria-describedby="contact-{{ $field }}-error" @enderror>
+            @else
+                <textarea id="contact-{{ $field }}" wire:model="{{ $field }}" rows="4" maxlength="1000" class="field resize-y" required
+                    @error($field) aria-invalid="true" aria-describedby="contact-{{ $field }}-error" @enderror></textarea>
+            @endif
+            @error($field)
+                <p id="contact-{{ $field }}-error" class="text-amber">{{ $message }}</p>
+            @enderror
+        </div>
+    @endforeach
 
-        <x-input label="E-mail" type="email" wire:model="email" placeholder="Enter your email" icon="o-envelope" clearable
-            class="text-base input-primary dark:border-accent dark:bg-gray-800 dark:text-gray-100" />
-
-        <x-textarea label="Message" wire:model="message" placeholder="Enter your message" hint="Max 1000 chars"
-            rows="5" class="px-4 py-2 leading-7 textarea-primary dark:border-accent dark:bg-gray-800 dark:text-gray-100" />
-
-        <x-slot:actions>
-            <x-button label="Submit" class="text-white btn-primary" type="submit" spinner="save" />
-        </x-slot:actions>
-    </x-form>
-</div>
+    <div class="col-span-full flex flex-wrap items-center gap-x-6 gap-y-3">
+        <button type="submit" class="button-blue" wire:loading.attr="disabled">Send message</button>
+        <p role="status">
+            @if ($sent)
+                Thanks, your message has been sent.
+            @endif
+        </p>
+    </div>
+</form>

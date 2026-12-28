@@ -24,7 +24,8 @@ class ContactFormTest extends TestCase
             ->call('save')
             ->assertHasNoErrors()
             ->assertSet('name', '')
-            ->assertSet('message', '');
+            ->assertSet('message', '')
+            ->assertSee('Thanks, your message has been sent.');
 
         Mail::assertSent(ContactMessage::class, function (ContactMessage $mail) {
             return $mail->hasTo('owner@example.com')

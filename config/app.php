@@ -53,6 +53,9 @@ return [
 
     'under_construction' => (bool) env('MAINTENANCE_MODE_ENABLED', false),
 
+    // Printed on the website. Messages from the contact form go to contact_email.
+    'public_email' => env('PUBLIC_EMAIL', 'me@humphreyyeboah.com'),
+
     'contact_email' => env('CONTACT_EMAIL', 'hakylepremier@gmail.com'),
 
     /*

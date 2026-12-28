@@ -1,54 +1,76 @@
-<x-layouts::app>
-    <header class="max-w-5xl px-4 m-auto md:px-8 lg:px-4">
-        <x-navigation class="py-8" />
+@php
+    $lead = $project->description ?: $project->summary;
+    $next = $project->next();
+@endphp
 
-        <section class="relative flex flex-col gap-4 py-8 border-gray-200 border-y-2 dark:border-gray-700">
-            <h1 class="text-3xl font-bold">{{ $project->title }}</h1>
-            <p class="text-gray-600 dark:text-gray-400">{{ $project->description ?: $project->summary }}</p>
-            <div>
-                <h3 class="text-xl font-bold">Category</h3>
-                <p class="text-gray-600 dark:text-gray-400">{{ $project->category->title }}</p>
-            </div>
-            <div>
-                <h3 class="text-xl font-bold">Links</h3>
-                <div class="flex gap-2">
-                    @forelse ($project->links as $link)
-                        <a href="{{ $link->url }}" target="_blank" rel="noopener noreferrer"
-                            class="font-bold underline text-[#6895d2] underline-offset-2">{{ $link->title ?: $link->link_type->title }}</a>
-                    @empty
-                        <p class="text-sm font-bold text-gray-400">No links added</p>
-                    @endforelse
-                </div>
-            </div>
-            <div>
-                <h3 class="text-xl font-bold">Stack</h3>
-                <div class="flex flex-wrap gap-2 pt-2">
-                    @forelse ($project->stacks as $stack)
-                        <p class="px-2 py-1 text-xs text-white bg-red-500 rounded-3xl">{{ $stack->title }}</p>
-                    @empty
-                        <p class="text-sm font-bold text-gray-400">No stack added</p>
-                    @endforelse
-                </div>
-            </div>
-        </section>
-    </header>
+<x-layouts::app :title="$project->title" :description="Str::limit($project->summary, 200)">
+    <x-site-header :links="['All work' => route('projects.index'), 'Contact' => route('home').'#contact']" />
 
-    <main class="max-w-5xl px-4 m-auto md:px-8 lg:px-4">
-        <div class="py-4 border-b-2 border-gray-200 sm:py-8 dark:border-gray-700">
-            <x-project-image :$project image="border border-gray-300" />
-
-            @if ($project->content)
-                <div
-                    class="pt-8 dark:text-white prose-headings:pt-4 prose-headings:pb-2 prose-headings:text-xl prose-headings:font-bold prose-headings:text-gray-600 dark:prose-headings:text-white prose-h1:text-4xl prose-h2:text-3xl prose-h3:text-2xl prose-p:py-2 prose-a:border-b-2 prose-a:border-red-500 prose-a:hover:font-bold prose-a:hover:border-[#8ec7d2] prose-ol:list-decimal prose-ul:list-disc prose-li:ml-4 prose-pre:pt-2">
-                    {!! Str::markdown($project->content) !!}
+    <main>
+        <div class="band pt-[clamp(64px,9vw,136px)] pb-[clamp(56px,6vw,88px)]">
+            @unless ($project->published)
+                <p class="mb-6 font-semibold text-amber">Draft. Only you can see this page.</p>
+            @endunless
+            <h1 class="title-page">{{ $project->title }}</h1>
+            <div class="part pt-[clamp(36px,4vw,56px)] pb-0">
+                <div class="text-[18px] text-(--soft)">
+                    @if ($project->stacks->isNotEmpty())
+                        <p>Built with {{ $project->stacks->pluck('title')->join(', ') }}</p>
+                    @endif
+                    @if ($project->links->isNotEmpty())
+                        <p class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-paper">
+                            @foreach ($project->links as $link)
+                                <a href="{{ $link->url }}">{{ $link->title ?: $link->link_type->title }}</a>
+                            @endforeach
+                        </p>
+                    @endif
                 </div>
+                <p class="max-w-[28em] text-[clamp(22px,2.2vw,32px)] leading-[1.35] tracking-[-0.015em]">{{ $lead }}</p>
+            </div>
+        </div>
+
+        <div class="band band-light pt-[clamp(28px,3vw,48px)] pb-[clamp(64px,8vw,112px)] text-[20px] leading-[1.6]">
+            @if ($project->blocks)
+                @foreach ($project->parts() as $part)
+                    <section class="part">
+                        <div>
+                            @if ($part['heading'])
+                                <h2 class="title-part">{{ $part['heading'] }}</h2>
+                            @endif
+                        </div>
+                        <div class="flex flex-col gap-8">
+                            <x-blocks :blocks="$part['blocks']" />
+                        </div>
+                    </section>
+                @endforeach
             @else
-                <p class="pt-8 text-gray-400">Information yet to be added</p>
+                <div class="py-[clamp(36px,4.4vw,64px)]">
+                    @foreach ($project->photo ?? [] as $photo)
+                        <img src="{{ asset('storage/'.$photo) }}" alt="" class="mb-8 w-full rounded-[14px] border border-fill" @if (! $loop->first) loading="lazy" @endif>
+                    @endforeach
+                    @if ($project->content)
+                        <x-markdown :text="$project->content" class="mx-auto max-w-[36em]" />
+                    @else
+                        <p>I haven't written this one up yet.</p>
+                    @endif
+                </div>
             @endif
+
+            <div class="part">
+                <a href="{{ route('projects.index') }}" class="justify-self-start font-semibold">Back to all work</a>
+                @if ($project->note())
+                    <p class="max-w-[36em] text-[17px] text-(--quiet)">{{ $project->note() }}</p>
+                @endif
+            </div>
         </div>
     </main>
 
-    <x-contact-section class="px-4 pt-8 pb-16 md:pt-16" />
-
-    <x-site-footer />
+    @if ($next)
+        <nav aria-label="Read next">
+            <a href="{{ route('projects.show', $next) }}" class="band group block py-[clamp(48px,6vw,88px)] no-underline">
+                <span class="block text-(--soft)">Read next</span>
+                <span class="title-next link-large mt-2 block decoration-blue group-hover:underline">{{ $next->title }}</span>
+            </a>
+        </nav>
+    @endif
 </x-layouts::app>

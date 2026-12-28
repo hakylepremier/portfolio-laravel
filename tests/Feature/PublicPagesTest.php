@@ -21,22 +21,56 @@ class PublicPagesTest extends TestCase
             'description' => null,
             'content' => null,
             'published' => true,
+            'order' => 1,
             ...$attributes,
         ]);
     }
 
-    public function test_home_shows_the_two_highest_ordered_published_projects(): void
+    public function test_home_shows_published_projects_in_their_section_in_order(): void
     {
-        $this->project('Alpha App', ['order' => 5]);
-        $this->project('Bravo App', ['order' => 4]);
-        $this->project('Charlie App', ['order' => 3]);
-        $this->project('Secret App', ['order' => 9, 'published' => false]);
+        $this->project('Side App', ['order' => 9, 'section' => 'side']);
+        $this->project('Bravo Work', ['order' => 4, 'section' => 'main', 'theme' => 'light']);
+        $this->project('Alpha Work', ['order' => 5, 'section' => 'main']);
+        $this->project('Elsewhere App', ['order' => 8]);
+        $this->project('Secret App', ['order' => 9, 'section' => 'main', 'published' => false]);
 
         $this->get('/')
             ->assertOk()
-            ->assertSeeInOrder(['Alpha App', 'Bravo App'])
-            ->assertDontSee('Charlie App')
+            ->assertSeeInOrder(['Alpha Work', 'Bravo Work', "Web apps I've built on the side", 'Side App'], false)
+            ->assertSee('band-light', false)
+            ->assertDontSee('Elsewhere App')
             ->assertDontSee('Secret App');
+    }
+
+    public function test_home_only_links_to_work_that_has_something_to_read(): void
+    {
+        $this->project('Bare Work', ['section' => 'main', 'button_text' => 'Read about bare work']);
+        $this->project('Full Work', ['section' => 'main', 'button_text' => 'Read about full work', 'content' => 'Words']);
+
+        $this->get('/')
+            ->assertSee('Read about full work')
+            ->assertDontSee('Read about bare work')
+            ->assertDontSee('/projects/bare-work');
+    }
+
+    public function test_home_shows_the_public_email_and_not_the_private_one(): void
+    {
+        config(['app.public_email' => 'hello@example.com', 'app.contact_email' => 'private@example.com']);
+
+        $this->get('/')->assertSee('mailto:hello@example.com', false)->assertDontSee('private@example.com');
+    }
+
+    public function test_pages_have_their_own_title_and_description_for_sharing(): void
+    {
+        $this->project('Alpha App');
+
+        $this->get('/projects/alpha-app')
+            ->assertSee('<title>Alpha App | Humphrey Yeboah</title>', false)
+            ->assertSee('<meta name="description" content="Summary of Alpha App">', false)
+            ->assertSee('<meta property="og:title" content="Alpha App | Humphrey Yeboah">', false);
+        $this->get('/projects')->assertSee('<title>Projects | Humphrey Yeboah</title>', false);
+
+        $this->assertSame([1200, 630], array_slice(getimagesize(public_path('share.png')), 0, 2));
     }
 
     public function test_projects_page_lists_published_projects_in_order(): void
@@ -61,12 +95,11 @@ class PublicPagesTest extends TestCase
 
     public function test_project_page_shows_its_details_and_rendered_markdown(): void
     {
-        $project = $this->project('Alpha App', ['content' => "## Features\n\nSome **bold** text"]);
+        $this->project('Alpha App', ['content' => "## Features\n\nSome **bold** text"]);
 
         $this->get('/projects/alpha-app')
             ->assertOk()
             ->assertSee('Alpha App')
-            ->assertSee($project->category->title)
             ->assertSee('<h2>Features</h2>', false)
             ->assertSee('<strong>bold</strong>', false);
     }
@@ -92,12 +125,12 @@ class PublicPagesTest extends TestCase
         config(['app.under_construction' => true]);
 
         $this->get('/')->assertOk()->assertSee('Site Under Construction');
-        $this->get('/under-construction')->assertOk()->assertSee('Site Under Construction');
     }
 
-    public function test_mail_preview_is_not_public(): void
+    public function test_leftover_pages_are_not_public(): void
     {
         $this->get('/mail')->assertNotFound();
+        $this->get('/under-construction')->assertNotFound();
     }
 
     public function test_home_screen_icons_exist(): void
